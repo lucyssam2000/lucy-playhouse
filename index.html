@@ -8,18 +8,26 @@
 <title>🏡 루시의 플레이하우스 — 시계토끼를 따라 여섯 개의 작은 집으로</title>
 <meta name="description" content="시계토끼를 따라 토끼굴로 쏙! 여섯 개의 작은 집으로 떠나는 루시의 플레이하우스 — 🏡 뉴저지 하얀 집 · 🗽 뉴욕 5번가 · 🇫🇷 파리 에어비앤비 · 🌸 도쿄 마츠리 · 🌧️ 꼬모 별장 · 🏔️ 몽블랑 산장.">
 <meta property="og:title" content="🏡 루시의 플레이하우스">
-<meta property="og:description" content="시계토끼를 따라 여섯 개의 작은 집으로 떠나요 — 🌹 장미 미로 정원에서 여섯 집의 문을 콕 눌러 들어가요!">
+<meta property="og:description" content="시계토끼를 따라 여섯 개의 작은 집으로 떠나요 — 🌹 장미 미로 정원의 작은 집 메달리온을 콕 눌러 들어가요!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucyssam2000.github.io/lucy-playhouse/">
 <meta property="og:image" content="https://lucyssam2000.github.io/lucy-playhouse/assets/hub-rose-maze-wide.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="플레이하우스">
 <link rel="preload" href="assets/entry-rabbit-hole.webp" as="image">
-<link rel="preload" href="assets/hub-rose-maze.webp" as="image">
+<link rel="preload" href="assets/lucy-rabbit.webp" as="image">
+<link rel="preload" href="assets/hub-rose-maze.webp" as="image" media="(max-width: 819px)">
+<link rel="preload" href="assets/hub-rose-maze-wide.webp" as="image" media="(min-width: 820px)">
 <style>
 @font-face{font-family:'Jua';src:url('assets/fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
 </style>
-<link rel="stylesheet" href="styles.css?v=1.0">
+<link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body data-theme="day" data-theme-mode="auto">
 <div id="watermark" class="watermark" aria-hidden="true"></div>
@@ -71,7 +79,9 @@
 </section>
 
 <!-- ======================================================
-     2. 허브 — 🌹 장미 미로 정원 (여섯 집 2×3 월드투어)
+     2. 허브 — 🌹 장미 미로 정원 v2.0
+        위에서 내려다본 장미 미로 · 가운데 분수 광장에 루시 & 시계토끼
+        미로 속 여섯 빈 광장마다 작은 집 메달리온이 놓여 있어요.
      ====================================================== -->
 <section id="screen-hub" class="screen" data-screen="hub" hidden>
   <header class="room-bar">
@@ -85,21 +95,31 @@
   </header>
   <div class="screen-body">
     <div class="scene hub-scene" id="hub-scene">
-      <div class="scene-bg hub-bg"></div>
       <div class="scene-tint tint-hub" aria-hidden="true"></div>
-      <div class="sky-stars" id="hub-stars" aria-hidden="true"></div>
-      <div class="hub-moon" aria-hidden="true"></div>
-      <div class="lantern-glow lantern-a" aria-hidden="true"></div>
-      <div class="lantern-glow lantern-b" aria-hidden="true"></div>
-      <div class="fireflies" id="hub-fireflies" aria-hidden="true"></div>
-      <div class="hub-wrap">
-        <div class="hub-head">
-          <h2 class="hub-title" tabindex="-1">🌹 장미 미로 정원</h2>
-          <p class="hub-sub">여섯 개의 작은 집 문이 활짝 열려 있어요!</p>
+      <div class="maze-stage" id="maze-stage">
+        <div class="maze-art" aria-hidden="true"></div>
+        <div class="lantern-glow lantern-1" aria-hidden="true"></div>
+        <div class="lantern-glow lantern-2" aria-hidden="true"></div>
+        <div class="lantern-glow lantern-3" aria-hidden="true"></div>
+        <div class="lantern-glow lantern-4" aria-hidden="true"></div>
+        <div class="lantern-glow lantern-5" aria-hidden="true"></div>
+        <div class="sky-stars" id="hub-stars" aria-hidden="true"></div>
+        <div class="hub-moon" aria-hidden="true"></div>
+        <svg class="maze-trails" id="maze-trails" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="hub-hero" id="hub-hero" aria-hidden="true">
+          <span class="hero-halo"></span>
+          <span class="hero-inner">
+            <img class="hero-img" src="assets/lucy-rabbit.webp" width="560" height="495" alt="" decoding="async">
+          </span>
         </div>
-        <main class="house-grid" id="house-grid" aria-label="여섯 개의 집"></main>
-        <div class="copy-line hub-copy"><span>© 2027 루시쌤 (@lucy_ssam_2000) ·</span><span>유료 강의·기관 사용은 인스타 DM 문의</span></div>
+        <main class="house-map" id="house-map" aria-label="여섯 개의 집"></main>
+        <div class="fireflies" id="hub-fireflies" aria-hidden="true"></div>
       </div>
+      <div class="hub-head">
+        <h2 class="hub-title" tabindex="-1">🌹 장미 미로 정원</h2>
+        <p class="hub-sub">여섯 개의 작은 집 문이 활짝 열려 있어요!</p>
+      </div>
+      <div class="copy-line hub-copy"><span>© 2027 루시쌤 (@lucy_ssam_2000) ·</span><span>유료 강의·기관 사용은 인스타 DM 문의</span></div>
     </div>
   </div>
 </section>
@@ -143,7 +163,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="analytics.js?v=1.0"></script>
-<script src="js/playhouse.js?v=1.0"></script>
+<script src="analytics.js?v=2.0"></script>
+<script src="js/playhouse.js?v=2.0"></script>
 </body>
 </html>

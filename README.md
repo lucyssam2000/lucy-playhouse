@@ -1,55 +1,64 @@
-# 🏡 루시의 플레이하우스 — 단독 6곳 월드투어 포털
+# 🏡 루시의 플레이하우스 — 단독 6곳 월드투어 포털 (v2.0)
 
 주소: **https://lucyssam2000.github.io/lucy-playhouse/**
 
-시계토끼를 따라 **🌀 토끼굴로 쏙!** 내려가면, **🌹 장미 미로 정원**에서 루시의 여섯 집이 2×3으로 반겨 주는 포털입니다.
+시계토끼를 따라 **🌀 토끼굴로 쏙!** 내려가면, **🌹 장미 미로 정원**이 펼쳐지는 포털입니다.
+v2.0에서는 위에서 내려다본 수채화 장미 미로가 화면 가득 보이고, 가운데 분수 광장에 **루시 & 시계토끼**가 서 있어요. 미로 속 여섯 빈 광장마다 **작은 집 메달리온**(원형 수채화 썸네일 + 짧은 이름 알약)이 놓여 있고, 금빛 발자국 점선이 가운데에서 여섯 집으로 이어집니다. 메달리온을 콕 누르면 그 집으로 떠나요!
 (집 하나하나의 놀이방은 각자 저장소에 있고, 이 저장소는 여섯 집으로 가는 입구 홈페이지입니다.)
 
-| 순서 | 집 | 주소 |
-| --- | --- | --- |
-| 1 (왼쪽 위) | 🏡 루시의 뉴저지 하얀 집 | https://lucyssam2000.github.io/lucy-nj-house/ |
-| 2 (오른쪽 위) | 🗽 루시와 뉴욕 5번가 쇼핑해요 | https://lucyssam2000.github.io/lucy-5th/ |
-| 3 (왼쪽 가운데) | 🇫🇷 루시의 파리 에어비앤비 | https://lucyssam2000.github.io/lucy-paris/ |
-| 4 (오른쪽 가운데) | 🌸 루시의 도쿄 마츠리 | https://lucyssam2000.github.io/lucy-cherry/ |
-| 5 (왼쪽 아래) | 🌧️ 루시의 꼬모 별장 | https://lucyssam2000.github.io/lucy-como/ |
-| 6 (오른쪽 아래) | 🏔️ 루시의 몽블랑 산장 | https://lucyssam2000.github.io/lucy-montblanc/ |
+| 순서 | 미로 속 자리 | 메달리온 이름 | 집 (전체 이름) | 주소 |
+| --- | --- | --- | --- | --- |
+| 1 | 위 왼쪽 광장 | 🏡 뉴저지 하얀 집 | 🏡 루시의 뉴저지 하얀 집 | https://lucyssam2000.github.io/lucy-nj-house/ |
+| 2 | 위 오른쪽 광장 | 🗽 뉴욕 5번가 | 🗽 루시와 뉴욕 5번가 쇼핑해요 | https://lucyssam2000.github.io/lucy-5th/ |
+| 3 | 가운데 왼쪽 광장 | 🇫🇷 파리 에어비앤비 | 🇫🇷 루시의 파리 에어비앤비 | https://lucyssam2000.github.io/lucy-paris/ |
+| 4 | 가운데 오른쪽 광장 | 🌸 도쿄 마츠리 | 🌸 루시의 도쿄 마츠리 | https://lucyssam2000.github.io/lucy-cherry/ |
+| 5 | 아래 왼쪽 광장 | 🌧️ 꼬모 별장 | 🌧️ 루시의 꼬모 별장 | https://lucyssam2000.github.io/lucy-como/ |
+| 6 | 아래 오른쪽 광장 | 🏔️ 몽블랑 산장 | 🏔️ 루시의 몽블랑 산장 | https://lucyssam2000.github.io/lucy-montblanc/ |
 
 ---
 
 ## 파일 구성
 
 ```
-index.html        입구(토끼굴) · 정원(hub) · 비공개 통계 화면
-styles.css        디자인 (낮/노을/밤 테마, 390×844 · 360×636 · 1920×1080 맞춤)
-js/playhouse.js   화면 전환(소용돌이 plunge) · 사운드(Web Audio) · 하루 1회 입구 · 통계 화면
-analytics.js      조용한 통계 도우미 (GA4 준비 · 이 기기 기록) — 화면에 아무것도 표시하지 않음
-houses.json       ★ 여섯 집 목록 (집을 바꾸거나 순서를 바꿀 때 여기만 고치면 됩니다)
+index.html            입구(토끼굴) · 정원(hub v2.0) · 비공개 통계 화면
+styles.css            디자인 (낮/노을/밤 테마, 390×844 · 360×636 · 1920×1080 맞춤)
+js/playhouse.js       화면 전환(소용돌이 plunge) · 사운드 · 하루 1회 입구 · 미로 메달리온·발자국 길 · 통계 화면
+analytics.js          조용한 통계 도우미 (GA4 준비 · 이 기기 기록) — 화면에 아무것도 표시하지 않음
+houses.json           ★ 여섯 집 목록 + 미로 속 광장 좌표(pos.portrait / pos.wide)
+manifest.webmanifest  PWA 앱 정보 (이름 · 아이콘 · standalone · 크림/로즈 테마 색)
+sw.js                 PWA 서비스 워커 (HTML·houses.json·?v= 는 늘 최신 먼저, 자산은 캐시 대체)
 assets/
   entry-rabbit-hole.webp   🌀 토끼굴 입구 그림 (원본 수채화)
-  hub-rose-maze.webp       🌹 장미 미로 정원 세로 그림 (휴대폰)
-  hub-rose-maze-wide.webp  🌹 장미 미로 정원 가로 그림 (데스크톱)
+  hub-rose-maze.webp       🌹 장미 미로 정원 v2.0 세로 그림 9:16 (휴대폰)
+  hub-rose-maze-wide.webp  🌹 장미 미로 정원 v2.0 가로 그림 16:9 (데스크톱)
+  lucy-rabbit.webp         가운데 분수 광장의 루시 & 시계토끼 (투명 수채화 스프라이트)
+  icon-192.png · icon-512.png · icon-maskable-192/512.png · apple-touch-icon.png  PWA 앱 아이콘
   thumbs/                  여섯 집 16:10 수채화 썸네일
   fonts/                   Jua · Pretendard
 ```
 
-### 집 목록 바꾸기 — `houses.json` 한 곳만!
+### 집 목록·미로 속 자리 바꾸기 — `houses.json` 한 곳만!
 
 ```json
 {
   "id": "nj-house",
   "order": 1,
   "name": "🏡 루시의 뉴저지 하얀 집",
+  "short": "🏡 뉴저지 하얀 집",
   "url": "https://lucyssam2000.github.io/lucy-nj-house/",
   "thumb": "assets/thumbs/nj-house.webp",
+  "thumbPos": "42% 50%",
+  "pos": { "portrait": { "x": 28.7, "y": 28.8 }, "wide": { "x": 29.2, "y": 29.6 } },
   "desc": "🎉 초록 지붕 하얀 집, 문이 활짝!",
-  "chips": ["👗 드레스방", "🫧 슬라임방", "🎨 미술방", "🌳 뒷뜰 놀이터"],
-  "cta": "문 열고 놀러 가기!",
   "accent": "#5c9a6c",
   "lights": [[32.4, 27.0, 3.8, 9.8], "..."]
 }
 ```
 
-- `order` 순서대로 **2×3**으로 놓입니다(1·2 / 3·4 / 5·6).
+- `short`는 메달리온 아래 짧은 이름 알약, `name`은 비공개 통계·접근성 이름입니다.
+- `pos.portrait` / `pos.wide`는 세로 미로(9:16)와 가로 미로(16:9) 위 **빈 광장의 중심 좌표(%)** 입니다. 메달리온은 이 좌표에 놓입니다.
+- `maze.portrait.fountain` · `maze.wide.fountain`은 가운데 분수 광장 좌표 — 루시 & 시계토끼 스프라이트와 금빛 발자국 점선의 출발점입니다.
+- `thumbPos`는 원형 메달리온 안에서 썸네일을 어디에 맞출지(`object-position`)입니다.
 - `lights`는 노을·밤 테마에서 창문에 불이 켜질 자리(썸네일 기준 x%, y%, 너비%, 높이%)입니다. 없어도 됩니다.
 - 앱은 `houses.json`을 읽고, 혹시 못 읽으면 `js/playhouse.js`의 `FALLBACK` 목록을 씁니다(내용은 같게 유지해 주세요).
 
@@ -99,6 +108,16 @@ window.LUCY_GA4_ID = 'G-XXXXXXXXXX'; /* 내 GA4 측정 ID */
 
 ---
 
+## 📱 PWA — 홈 화면에 앱처럼 설치
+
+- `manifest.webmanifest`: 이름 `루시의 플레이하우스`, 짧은 이름 `플레이하우스`, `start_url: "./"`, `display: "standalone"`, 테마/배경 `#f7ecd9`(장미 미로 정원의 크림 하늘색).
+- 아이콘: 토끼굴 수채화의 시계토끼를 잘라낸 `assets/icon-192.png` · `assets/icon-512.png` · `assets/apple-touch-icon.png` (+ 마스커블 192/512).
+- `sw.js`:
+  - **네트워크 먼저(network-first)**: HTML · `houses.json` · `analytics.js` · `manifest.webmanifest` · `?v=` 같은 쿼리가 붙은 요청 → 늘 최신을 먼저 받아 오고, 오프라인일 때만 캐시로 대체합니다. 낡은 버전이 남지 않습니다.
+  - **정적 자산**(그림·글꼴·썸네일): 캐시 먼저 + 뒤에서 조용히 갱신(stale-while-revalidate).
+  - 새 버전을 낼 때는 `sw.js`의 `CACHE_NAME`(지금 `lucy-playhouse-v2.0`)을 올리고 `index.html`의 `?v=2.0`도 함께 올려 주세요.
+- 설치: 휴대폰 Chrome에서 주소를 연 뒤 `홈 화면에 추가`, 데스크톱 Chrome 주소창의 설치 아이콘을 누르면 앱처럼 열립니다.
+
 ## 🎨 시리즈 표준 지킴
 
 - **저작권 3종**
@@ -107,9 +126,9 @@ window.LUCY_GA4_ID = 'G-XXXXXXXXXX'; /* 내 GA4 측정 ID */
   3. 푸터 `© 2027 루시쌤 (@lucy_ssam_2000) · 유료 강의·기관 사용은 인스타 DM 문의`
 - 화면 어디에도 실명을 넣지 않습니다(공개 서명은 `@lucy_ssam_2000` 하나).
 - **낮/노을/밤 자동 테마**: `07~16 낮`, `17~18 노을`, `19~06 밤` (상단 `☀️ 자동` 버튼으로 `자동 → 낮 → 노을 → 밤` 직접 바꾸기 가능).
-  노을·밤에는 정원의 랜턴·별·달·반딧불과 **여섯 집 창문 불빛**이 켜집니다.
+  노을·밤에는 정원의 랜턴·별·달·반딧불·금빛 발자국 길과 **여섯 집 메달리온 창문 불빛**, 루시 & 시계토끼 halo가 켜집니다.
 - **소리**: 모두 부드러운 Web Audio 합성음(토끼굴 whoosh+차임, 문 두드리기, 오르골 음악 상자). 상단 `🔊/🔇` 효과음, `🎵` 음악 상자 토글. 앱을 벗어나면 즉시 멈춥니다.
-- **화면**: 휴대폰 `390×844`·`360×636`에서 스크롤 없이 한 화면, 데스크톱 `1920×1080`에서는 넓은 장미 미로 정원 양옆으로 2×3 카드가 놓입니다.
+- **화면**: 휴대폰 `390×844`·`360×636`에서 스크롤 없이 한 화면(세로 9:16 미로), 데스크톱 `1920×1080`에서는 가로 16:9 미로가 화면을 채우고 여섯 메달리온이 각 광장 위에 놓입니다. 창 폭이 바뀌면 좌표·발자국 길이 저절로 다시 그려집니다.
 
 ## 배포 메모
 

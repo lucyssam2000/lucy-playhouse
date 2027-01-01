@@ -1,7 +1,9 @@
 /* ============================================================
-   🏡 루시의 플레이하우스 — standalone 6-house world-tour portal
-   · 🌀 토끼굴 입구 → 🌹 장미 미로 정원 (2×3)
-   · houses.json 만 고치면 여섯 집 카드가 바뀝니다.
+   🏡 루시의 플레이하우스 — standalone 6-house world-tour portal · v2.0
+   · 🌀 토끼굴 입구 → 🌹 장미 미로 정원 (위에서 내려다본 수채화 미로)
+   · 여섯 집은 미로 속 빈 광장 좌표(houses.json → pos.portrait/wide)에
+     작은 원형 메달리온으로 놓이고, 가운데 분수 광장엔 루시 & 시계토끼.
+   · houses.json 만 고치면 여섯 집과 자리가 바뀝니다.
    · 화면에는 아무 방문자 수 표시도 없습니다. (analytics.js는 조용히 기록만)
    ============================================================ */
 (function () {
@@ -303,10 +305,10 @@
     var stars = $('#hub-stars');
     if (stars) {
       var frag = document.createDocumentFragment();
-      for (var i = 0; i < 34; i++) {
+      for (var i = 0; i < 30; i++) {
         var sp = document.createElement('span');
         var x = 2 + r1() * 96;
-        var y = 1.5 + r1() * 36;
+        var y = 1.2 + r1() * 11.2; /* 하늘 띠(위쪽 12%)에만 별이 반짝 */
         var sz = 1.6 + r1() * 2.4;
         sp.className = 'star';
         sp.style.left = x.toFixed(2) + '%';
@@ -343,7 +345,7 @@
         var f = document.createElement('span');
         f.className = 'firefly';
         f.style.left = (5 + r3() * 90).toFixed(2) + '%';
-        f.style.top = (36 + r3() * 58).toFixed(2) + '%';
+        f.style.top = (20 + r3() * 72).toFixed(2) + '%';
         f.style.setProperty('--ft', (7 + r3() * 8).toFixed(1) + 's');
         f.style.setProperty('--fd', (-r3() * 10).toFixed(1) + 's');
         f.style.setProperty('--fx', ((r3() * 2 - 1) * 30).toFixed(0) + 'px');
@@ -364,19 +366,37 @@
   }
 
   /* ------------------------------------------------------------
-     🏡 여섯 집 — houses.json 불러와 2×3 카드 그리기
+     🏡 여섯 집 — houses.json 을 읽어 미로 속 작은 집 메달리온으로
      ------------------------------------------------------------ */
   /* houses.json 을 못 읽었을 때(예: file://)를 위한 최소 안전 목록 */
   var FALLBACK = {
+    maze: {
+      portrait: { fountain: { x: 48.2, y: 47.8 } },
+      wide: { fountain: { x: 50.0, y: 48.3 } }
+    },
     houses: [
-      { id: 'nj-house', order: 1, name: '🏡 루시의 뉴저지 하얀 집', url: 'https://lucyssam2000.github.io/lucy-nj-house/', thumb: 'assets/thumbs/nj-house.webp', desc: '🎉 초록 지붕 하얀 집, 문이 활짝!', chips: ['👗 드레스방', '🫧 슬라임방', '🎨 미술방', '🌳 뒷뜰 놀이터'], cta: '문 열고 놀러 가기!', accent: '#5c9a6c', accentDeep: '#3a7350' },
-      { id: 'fifthave', order: 2, name: '🗽 루시와 뉴욕 5번가 쇼핑해요', url: 'https://lucyssam2000.github.io/lucy-5th/', thumb: 'assets/thumbs/fifthave.webp', desc: '🍂 황금빛 가을 5번가 쇼핑 산책!', chips: ['🍂 5번가 산책', '💎 부티크', '🧁 컵케이크', '🥟 딤섬'], cta: '쇼핑하러 가기!', accent: '#dba53f', accentDeep: '#a87418' },
-      { id: 'paris', order: 3, name: '🇫🇷 루시의 파리 에어비앤비', url: 'https://lucyssam2000.github.io/lucy-paris/', thumb: 'assets/thumbs/paris.webp', desc: '💙 파란 문 너머 파리 집 놀이방!', chips: ['🥖 블랑제리', '🎨 몽마르트 미술방', '🎁 기념품샵', '🛍️ 샹젤리제'], cta: '파리 집에 놀러 가기!', accent: '#6f9fd4', accentDeep: '#3f6ea6' },
-      { id: 'cherry', order: 4, name: '🌸 루시의 도쿄 마츠리', url: 'https://lucyssam2000.github.io/lucy-cherry/', thumb: 'assets/thumbs/cherry.webp', desc: '🎌 벚꽃 흩날리는 작은 료칸 놀이방!', chips: ['🌸 벚꽃 정원', '🔥 이로리', '🍣 스시 교실', '♨️ 노천탕'], cta: '료칸에 놀러 가기!', accent: '#e888a8', accentDeep: '#b9527a' },
-      { id: 'como', order: 5, name: '🌧️ 루시의 꼬모 별장', url: 'https://lucyssam2000.github.io/lucy-como/', thumb: 'assets/thumbs/como.webp', desc: '🌧️ 비 내리는 호수 위 통나무 별장!', chips: ['🪟 통유리 응접실', '🎲 보드게임', '🛏️ 2층 침대방', '📸 스냅사진관'], cta: '별장에 놀러 가기!', accent: '#7d97bd', accentDeep: '#49658c' },
-      { id: 'montblanc', order: 6, name: '🏔️ 루시의 몽블랑 산장', url: 'https://lucyssam2000.github.io/lucy-montblanc/', thumb: 'assets/thumbs/montblanc.webp', desc: '❄️ 눈 내리는 알프스 산장 여섯 방!', chips: ['🔥 벽난로', '🍫 퐁듀', '⛷️ 스키 리프트', '🚂 산악 기차'], cta: '산장에 놀러 가기!', accent: '#d26f72', accentDeep: '#9e3f45' }
+      { id: 'nj-house', order: 1, name: '🏡 루시의 뉴저지 하얀 집', short: '🏡 뉴저지 하얀 집', url: 'https://lucyssam2000.github.io/lucy-nj-house/', thumb: 'assets/thumbs/nj-house.webp', thumbPos: '42% 50%', pos: { portrait: { x: 28.7, y: 28.8 }, wide: { x: 29.2, y: 29.6 } }, desc: '🎉 초록 지붕 하얀 집, 문이 활짝!', accent: '#5c9a6c', accentDeep: '#3a7350',
+        lights: [[32.4, 27.0, 3.8, 9.8], [25.2, 42.4, 3.2, 9.4], [33.4, 42.4, 3.4, 9.6], [42.2, 42.2, 3.2, 9.6], [52.8, 42.6, 2.4, 9.4], [28.4, 61.6, 3.2, 8.6], [53.4, 63.0, 2.8, 9.0]] },
+      { id: 'fifthave', order: 2, name: '🗽 루시와 뉴욕 5번가 쇼핑해요', short: '🗽 뉴욕 5번가', url: 'https://lucyssam2000.github.io/lucy-5th/', thumb: 'assets/thumbs/fifthave.webp', thumbPos: '50% 50%', pos: { portrait: { x: 73.6, y: 28.5 }, wide: { x: 71.1, y: 30.6 } }, desc: '🍂 황금빛 가을 5번가 쇼핑 산책!', accent: '#dba53f', accentDeep: '#a87418',
+        lights: [[12.0, 62.0, 16.0, 27.0], [42.6, 25.0, 2.6, 6.2], [47.6, 25.0, 2.6, 6.2], [52.6, 25.0, 2.6, 6.2], [58.2, 25.0, 2.6, 6.2], [42.6, 34.0, 2.6, 6.2], [47.6, 34.0, 2.6, 6.2], [52.6, 34.0, 2.6, 6.2], [58.2, 34.0, 2.6, 6.2], [42.2, 43.0, 2.6, 6.2], [47.4, 43.0, 2.6, 6.2], [52.4, 43.0, 2.6, 6.2], [57.6, 43.0, 2.6, 6.2], [43.8, 78.0, 2.8, 7.0], [85.6, 60.0, 3.0, 8.0]] },
+      { id: 'paris', order: 3, name: '🇫🇷 루시의 파리 에어비앤비', short: '🇫🇷 파리 에어비앤비', url: 'https://lucyssam2000.github.io/lucy-paris/', thumb: 'assets/thumbs/paris.webp', thumbPos: '20% 50%', pos: { portrait: { x: 14.4, y: 51.0 }, wide: { x: 15.6, y: 51.6 } }, desc: '💙 파란 문 너머 파리 집 놀이방!', accent: '#6f9fd4', accentDeep: '#3f6ea6',
+        lights: [[5.0, 12.0, 5.0, 10.5], [27.5, 19.0, 5.0, 13.0], [48.0, 21.0, 5.0, 13.0], [65.0, 24.0, 4.6, 12.5], [78.0, 9.0, 4.6, 11.0], [91.0, 13.0, 4.6, 11.0], [37.2, 76.0, 2.8, 8.0]] },
+      { id: 'cherry', order: 4, name: '🌸 루시의 도쿄 마츠리', short: '🌸 도쿄 마츠리', url: 'https://lucyssam2000.github.io/lucy-cherry/', thumb: 'assets/thumbs/cherry.webp', thumbPos: '50% 50%', pos: { portrait: { x: 86.4, y: 50.9 }, wide: { x: 84.6, y: 51.5 } }, desc: '🎌 벚꽃 흩날리는 작은 료칸 놀이방!', accent: '#e888a8', accentDeep: '#b9527a',
+        lights: [[20.5, 42.0, 9.0, 11.0], [34.0, 41.0, 21.0, 17.0], [74.8, 43.0, 3.6, 9.5], [48.0, 88.0, 3.6, 11.5], [73.5, 88.0, 3.6, 11.5], [27.0, 86.0, 21.0, 13.0]] },
+      { id: 'como', order: 5, name: '🌧️ 루시의 꼬모 별장', short: '🌧️ 꼬모 별장', url: 'https://lucyssam2000.github.io/lucy-como/', thumb: 'assets/thumbs/como.webp', thumbPos: '60% 50%', pos: { portrait: { x: 24.3, y: 78.1 }, wide: { x: 28.0, y: 76.0 } }, desc: '🌧️ 비 내리는 호수 위 통나무 별장!', accent: '#7d97bd', accentDeep: '#49658c',
+        lights: [[72.0, 17.0, 14.0, 13.0], [41.5, 52.0, 3.0, 6.5], [46.0, 50.5, 4.0, 7.5], [50.5, 51.5, 4.0, 7.5], [55.5, 47.5, 5.0, 9.0], [61.0, 52.0, 4.0, 7.0], [66.5, 49.5, 4.0, 8.5], [72.0, 51.5, 4.5, 8.0], [77.0, 47.5, 5.0, 10.0], [82.5, 49.5, 4.5, 9.0], [88.5, 49.0, 6.5, 10.5], [93.5, 44.5, 6.0, 11.0], [21.8, 92.0, 2.8, 6.5], [34.0, 93.0, 2.8, 6.5], [41.2, 94.2, 2.8, 6.0]] },
+      { id: 'montblanc', order: 6, name: '🏔️ 루시의 몽블랑 산장', short: '🏔️ 몽블랑 산장', url: 'https://lucyssam2000.github.io/lucy-montblanc/', thumb: 'assets/thumbs/montblanc.webp', thumbPos: '45% 50%', pos: { portrait: { x: 75.7, y: 77.9 }, wide: { x: 71.5, y: 77.0 } }, desc: '❄️ 눈 내리는 알프스 산장 여섯 방!', accent: '#d26f72', accentDeep: '#9e3f45',
+        lights: [[2.0, 26.0, 8.0, 15.0], [29.0, 17.5, 11.5, 17.5], [59.0, 21.0, 10.0, 18.0], [2.0, 67.5, 9.5, 19.0], [52.5, 67.0, 18.5, 21.0], [45.2, 67.0, 4.0, 11.0], [66.0, 0.0, 7.0, 9.0]] }
     ]
   };
+
+  var POS_FALLBACK = {
+    portrait: [[28.7, 28.8], [73.6, 28.5], [14.4, 51.0], [86.4, 50.9], [24.3, 78.1], [75.7, 77.9]],
+    wide: [[29.2, 29.6], [71.1, 30.6], [15.6, 51.6], [84.6, 51.5], [28.0, 76.0], [71.5, 77.0]]
+  };
+  var FOUNTAIN_FALLBACK = { portrait: { x: 48.2, y: 47.8 }, wide: { x: 50.0, y: 48.3 } };
+
+  var housesData = null;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -385,74 +405,185 @@
     return n;
   }
 
-  function renderHouses(data) {
-    var grid = $('#house-grid');
-    if (!grid) return;
-    var list = (data && Array.isArray(data.houses) ? data.houses.slice() : []);
+  function isWide() {
+    try { return window.matchMedia('(min-width: 820px)').matches; } catch (e) { return window.innerWidth >= 820; }
+  }
+  function layoutName() { return isWide() ? 'wide' : 'portrait'; }
+
+  function sortedHouses() {
+    var list = (housesData && Array.isArray(housesData.houses) ? housesData.houses.slice() : []);
     if (!list.length) list = FALLBACK.houses.slice();
     list.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    return list;
+  }
+
+  function housePos(h) {
+    var L = layoutName();
+    var p = h && h.pos && h.pos[L];
+    if (p && isFinite(p.x) && isFinite(p.y)) return p;
+    var idx = Math.max(0, Math.min(5, ((h && h.order) || 1) - 1));
+    var f = POS_FALLBACK[L][idx];
+    return { x: f[0], y: f[1] };
+  }
+
+  function fountainPos() {
+    var L = layoutName();
+    var f = housesData && housesData.maze && housesData.maze[L] && housesData.maze[L].fountain;
+    if (f && isFinite(f.x) && isFinite(f.y)) return f;
+    return FOUNTAIN_FALLBACK[L];
+  }
+
+  function renderHouses(data) {
+    var map = $('#house-map');
+    if (!map) return;
+    housesData = data;
+    var list = sortedHouses();
     if (!list.length) return;
 
     var frag = document.createDocumentFragment();
     list.forEach(function (h, i) {
-      var card = document.createElement('a');
-      card.className = 'house-card';
-      card.href = h.url;
-      card.target = '_blank';
-      card.rel = 'noopener';
-      card.dataset.houseId = h.id;
-      card.dataset.houseName = h.name;
-      card.setAttribute('aria-label', h.name + ' — ' + (h.desc || '') + ' (새 창에서 열려요)');
-      if (h.accent) card.style.setProperty('--accent', h.accent);
-      if (h.accentDeep) card.style.setProperty('--accent-deep', h.accentDeep);
+      var pin = document.createElement('a');
+      pin.className = 'house-pin';
+      pin.href = h.url;
+      pin.target = '_blank';
+      pin.rel = 'noopener';
+      pin.dataset.houseId = h.id;
+      pin.dataset.houseName = h.name;
+      pin.setAttribute('aria-label', h.name + ' — ' + (h.desc || '') + ' (새 창에서 열려요)');
+      if (h.accent) pin.style.setProperty('--accent', h.accent);
+      if (h.accentDeep) pin.style.setProperty('--accent-deep', h.accentDeep);
+      pin.style.setProperty('--bd', (-(i * 0.55)).toFixed(2) + 's');
+      pin.style.setProperty('--bt', (4.4 + (i % 3) * 0.35).toFixed(2) + 's');
 
-      var thumb = el('span', 'house-thumb');
+      var fl = el('span', 'pin-float');
+      var medal = el('span', 'pin-medal');
+
       var img = document.createElement('img');
-      img.className = 'house-img';
+      img.className = 'pin-img';
       img.src = h.thumb;
       img.alt = h.alt || (h.name + ' 수채화 그림');
       img.width = 1134; img.height = 708;
       img.decoding = 'async';
       img.loading = i < 2 ? 'eager' : 'lazy';
-      thumb.appendChild(img);
+      if (h.thumbPos) img.style.objectPosition = h.thumbPos;
+      medal.appendChild(img);
 
-      thumb.appendChild(el('span', 'house-wash'));
+      medal.appendChild(el('span', 'pin-night'));
 
-      var lights = el('span', 'house-lights');
+      /* 노을·밤 창문 불빛 — 16:10 썸네일이 원형(정사각) 안에서 잘린 위치에 맞춰 얹기 */
+      var lights = el('span', 'pin-lights');
       lights.setAttribute('aria-hidden', 'true');
+      var tx = parseFloat(h.thumbPos || '50');
+      if (!isFinite(tx)) tx = 50;
+      var start = tx * 0.375, span = 62.5; /* 정사각 크롭에 보이는 16:10 이미지의 가로 구간(%) */
       (h.lights || []).forEach(function (L, li) {
+        var lx = L[0], ly = L[1], lw = L[2], lh = L[3];
+        var visL = Math.max(lx, start), visR = Math.min(lx + lw, start + span);
+        if (visR - visL <= 1) return;
+        /* 큰 불빛 칸은 작은 창문 크기로 줄여 부드럽게 반짝이게 */
+        var wPct = Math.min(visR - visL, 11) / span * 100;
+        var hPct = Math.min(lh, 12);
+        var cxp = ((visL + visR) / 2 - start) / span * 100;
+        var cyp = ly + lh / 2;
         var g = el('i', 'win-glow');
-        g.style.left = L[0] + '%';
-        g.style.top = L[1] + '%';
-        g.style.width = L[2] + '%';
-        g.style.height = L[3] + '%';
+        g.style.left = (cxp - wPct / 2).toFixed(2) + '%';
+        g.style.top = (cyp - hPct / 2).toFixed(2) + '%';
+        g.style.width = wPct.toFixed(2) + '%';
+        g.style.height = hPct.toFixed(2) + '%';
         g.style.setProperty('--gd', (-(li * 0.37)).toFixed(2) + 's');
         g.style.setProperty('--gt', (3.4 + (li % 5) * 0.45).toFixed(2) + 's');
         lights.appendChild(g);
       });
-      thumb.appendChild(lights);
-      thumb.appendChild(el('span', 'house-open', 'OPEN'));
-      card.appendChild(thumb);
-
-      var info = el('span', 'house-info');
-      info.appendChild(el('span', 'house-name', h.name));
-      if (h.desc) info.appendChild(el('span', 'house-desc', h.desc));
-
-      var chips = el('span', 'house-chips');
-      (h.chips || []).forEach(function (c, ci) {
-        var chip = el('i', 'house-chip', c);
-        if (ci >= 3) chip.classList.add('chip-extra');
-        chips.appendChild(chip);
-      });
-      info.appendChild(chips);
-
-      if (h.cta) info.appendChild(el('span', 'house-cta', h.cta));
-      card.appendChild(info);
-      frag.appendChild(card);
+      medal.appendChild(lights);
+      medal.appendChild(el('span', 'pin-vignette'));
+      fl.appendChild(medal);
+      fl.appendChild(el('span', 'pin-label', h.short || h.name));
+      pin.appendChild(fl);
+      frag.appendChild(pin);
     });
 
-    grid.innerHTML = '';
-    grid.appendChild(frag);
+    map.innerHTML = '';
+    map.appendChild(frag);
+    applyLayout();
+  }
+
+  /* 미로 위 좌표(광장 %) — 화면 폭에 따라 세로/가로 미로에 맞춰 다시 놓기 */
+  function applyLayout() {
+    var map = $('#house-map');
+    if (!map) return;
+    var list = sortedHouses();
+    $$('.house-pin', map).forEach(function (pin, i) {
+      var h = null;
+      for (var k = 0; k < list.length; k++) if (list[k].id === pin.dataset.houseId) h = list[k];
+      if (!h) h = list[i] || {};
+      var p = housePos(h);
+      pin.style.left = p.x + '%';
+      pin.style.top = p.y + '%';
+    });
+    placeHero();
+    drawTrails();
+  }
+
+  function placeHero() {
+    var hero = $('#hub-hero');
+    if (!hero) return;
+    var f = fountainPos();
+    hero.style.left = f.x + '%';
+    hero.style.top = f.y + '%';
+  }
+
+  /* 가운데 분수 광장 → 여섯 집 광장을 잇는 금빛 발자국 점선 */
+  function drawTrails() {
+    var stage = $('#maze-stage'), svg = $('#maze-trails');
+    if (!stage || !svg) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    var f = fountainPos();
+    var cx = f.x / 100 * W, cy = f.y / 100 * H;
+    var list = sortedHouses();
+    var unit = Math.min(W, H);
+    var parts = ['<defs><linearGradient id="trailGold" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffd35e"/><stop offset="1" stop-color="#ffb64a"/>' +
+      '</linearGradient></defs>'];
+    function spark(x, y, r, delay) {
+      var s = 'M' + x.toFixed(1) + ' ' + (y - r).toFixed(1) +
+        ' Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + r).toFixed(1) + ' ' + y.toFixed(1) +
+        ' Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + x.toFixed(1) + ' ' + (y + r).toFixed(1) +
+        ' Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x - r).toFixed(1) + ' ' + y.toFixed(1) +
+        ' Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + x.toFixed(1) + ' ' + (y - r).toFixed(1) + ' Z';
+      return '<path class="trail-spark" d="' + s + '" style="--sd:' + delay + 's"/>';
+    }
+    list.forEach(function (house, i) {
+      var p = housePos(house);
+      var px = p.x / 100 * W, py = p.y / 100 * H;
+      var dx = px - cx, dy = py - cy;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var nx = -dy / len, ny = dx / len;
+      var bow = len * 0.13 * (i % 2 === 0 ? 1 : -1);
+      var mx = (cx + px) / 2 + nx * bow;
+      var my = (cy + py) / 2 + ny * bow;
+      var d = 'M' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1);
+      var bx = 0.25 * cx + 0.5 * mx + 0.25 * px;
+      var by = 0.25 * cy + 0.5 * my + 0.25 * py;
+      var qx = cx + dx * 0.24 + nx * bow * 0.12, qy = cy + dy * 0.24 + ny * bow * 0.12;
+      parts.push('<g class="trail" style="--ti:' + (i * 0.6).toFixed(2) + 's">' +
+        '<path class="trail-glow" d="' + d + '"/>' +
+        '<path class="trail-dots" d="' + d + '"/>' +
+        '<path class="trail-dots lite" d="' + d + '"/>' +
+        spark(bx, by, Math.max(3.2, unit * 0.013), (-(i * 0.7)).toFixed(2)) +
+        spark(qx, qy, Math.max(2.2, unit * 0.008), (-(i * 0.7 + 1.1)).toFixed(2)) +
+        '</g>');
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.innerHTML = parts.join('');
+  }
+
+  var layoutRaf = 0;
+  function scheduleLayout() {
+    if (layoutRaf) return;
+    layoutRaf = requestAnimationFrame(function () { layoutRaf = 0; applyLayout(); });
   }
 
   function loadHouses() {
@@ -523,14 +654,19 @@
         { transform: 'scale(1) rotate(0deg)', opacity: 1, filter: 'brightness(1) saturate(1)' }
       ], { duration: 820, easing: 'cubic-bezier(.18,.86,.28,1.02)' });
 
-      $$('.house-card').forEach(function (card, i) {
-        if (!card.animate) return;
-        card.animate([
-          { opacity: 0, transform: 'translateY(12px) scale(.92)' },
-          { opacity: 1, transform: 'translateY(0) scale(1)' }
-        ], { duration: 430, delay: 170 + i * 55, easing: 'cubic-bezier(.2,.9,.3,1.06)', fill: 'backwards' });
+      $$('.house-pin').forEach(function (pin, i) {
+        if (!pin.animate) return;
+        pin.animate([
+          { opacity: 0 },
+          { opacity: 1 }
+        ], { duration: 430, delay: 190 + i * 60, easing: 'ease-out', fill: 'backwards' });
       });
+      var heroEl = $('#hub-hero');
+      if (heroEl && heroEl.animate) {
+        heroEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 160, easing: 'ease-out', fill: 'backwards' });
+      }
     }
+    scheduleLayout();
 
     track('portal_enter', { source: source || 'rabbit_hole', theme: document.body.getAttribute('data-theme') });
     dwellAcc = 0;
@@ -759,19 +895,37 @@
     var backBtn = $('#back-hole-btn');
     if (backBtn) backBtn.addEventListener('click', returnToHole);
 
-    var grid = $('#house-grid');
-    if (grid) {
-      grid.addEventListener('click', function (ev) {
-        var card = ev.target && ev.target.closest ? ev.target.closest('.house-card') : null;
-        if (!card) return;
+    var map = $('#house-map');
+    if (map) {
+      map.addEventListener('click', function (ev) {
+        var pin = ev.target && ev.target.closest ? ev.target.closest('.house-pin') : null;
+        if (!pin) return;
         Sound.unlock();
         Sound.knock();
         track('house_click', {
-          house_id: card.dataset.houseId,
-          house_name: card.dataset.houseName,
+          house_id: pin.dataset.houseId,
+          house_name: pin.dataset.houseName,
           theme: document.body.getAttribute('data-theme')
         });
       });
+    }
+
+    /* 화면 폭이 바뀌면 세로(9:16)·가로(16:9) 미로 좌표로 다시 놓기 */
+    window.addEventListener('resize', scheduleLayout);
+    window.addEventListener('orientationchange', scheduleLayout);
+    try {
+      var mqWide = window.matchMedia('(min-width: 820px)');
+      if (mqWide.addEventListener) mqWide.addEventListener('change', scheduleLayout);
+      else if (mqWide.addListener) mqWide.addListener(scheduleLayout);
+    } catch (e) {}
+
+    /* PWA — 오프라인에서도 열리고, HTML·houses.json 은 늘 최신을 먼저 확인 (sw.js) */
+    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+      var regSW = function () {
+        try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+      };
+      if (document.readyState === 'complete') regSW();
+      else window.addEventListener('load', regSW);
     }
 
     /* 하루에 딱 한 번만! — 오늘 이미 토끼굴에 들어왔었으면 바로 장미 미로 정원으로 */
@@ -808,7 +962,9 @@
       theme: function () { return document.body.getAttribute('data-theme'); },
       setThemeMode: function (m) { if (MODES.indexOf(m) >= 0) { themeMode = m; applyTheme(); } },
       seenRabbitHoleToday: seenRabbitHoleToday,
-      flushDwell: flushDwell
+      flushDwell: flushDwell,
+      layout: layoutName,
+      refreshLayout: applyLayout
     };
   }
 
