@@ -1,42 +1,149 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>루시 플레이하우스 — 이상한 나라의 놀이방</title>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7ecd9">
+<title>🏡 루시의 플레이하우스 — 시계토끼를 따라 여섯 개의 작은 집으로</title>
+<meta name="description" content="시계토끼를 따라 토끼굴로 쏙! 여섯 개의 작은 집으로 떠나는 루시의 플레이하우스 — 🏡 뉴저지 하얀 집 · 🗽 뉴욕 5번가 · 🇫🇷 파리 에어비앤비 · 🌸 도쿄 마츠리 · 🌧️ 꼬모 별장 · 🏔️ 몽블랑 산장.">
+<meta property="og:title" content="🏡 루시의 플레이하우스">
+<meta property="og:description" content="시계토끼를 따라 여섯 개의 작은 집으로 떠나요 — 🌹 장미 미로 정원에서 여섯 집의 문을 콕 눌러 들어가요!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucyssam2000.github.io/lucy-playhouse/">
+<meta property="og:image" content="https://lucyssam2000.github.io/lucy-playhouse/assets/hub-rose-maze-wide.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/entry-rabbit-hole.webp" as="image">
+<link rel="preload" href="assets/hub-rose-maze.webp" as="image">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#101b3d;color:#fff}
-.wrap{max-width:980px;margin:0 auto;padding:14px}
-.hero{border:3px solid #d9a441;border-radius:28px;background:linear-gradient(180deg,#1b2a5e,#141f47);padding:22px 16px 18px;text-align:center;box-shadow:0 0 0 4px #0c1430 inset}
-.pill{display:inline-block;background:#0f4d3f;border:2px solid #d9a441;color:#ffe9a8;font-weight:800;border-radius:999px;padding:7px 16px;font-size:14px}
-h1{margin:12px 0 4px;font-size:clamp(34px,8vw,58px);letter-spacing:2px;color:#f6c453;text-shadow:0 3px 0 #8a5a12}
-.sub{margin:4px 0;color:#ffd7ec;font-weight:700}.sub2{margin:2px 0 14px;color:#fff;font-weight:700}
-.banner{width:100%;border-radius:18px;display:block;border:2px solid #d9a441}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
-.card{display:block;text-decoration:none;background:#fff7e0;border:3px solid #d9a441;border-radius:22px;overflow:hidden;color:#5b4356}
-.ph{position:relative}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.open{position:absolute;top:8px;right:8px;background:#ffd34d;color:#6b4a00;font-weight:900;font-size:11px;padding:5px 10px;border-radius:999px;border:2px solid #fff3c4}
-.body{padding:12px 10px 14px;text-align:center}
-h2{margin:0 0 6px;font-size:clamp(16px,4.4vw,23px);line-height:1.25}
-.desc{margin:0 0 10px;font-weight:700;font-size:clamp(12px,3.4vw,15px);line-height:1.4}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.chip{background:#fff;border:2px solid #f3d9c8;border-radius:999px;padding:4px 9px;font-size:clamp(11px,3vw,13px);font-weight:700}
-.btn{display:block;margin-top:12px;background:linear-gradient(180deg,#ffe9a8,#ffc94d);color:#6b4a00;font-weight:900;padding:11px 8px;border-radius:999px;border:2px solid #d9a441;font-size:clamp(13px,3.6vw,16px)}
-.foot{margin:16px 0 8px;border:2px dashed #d9a441;border-radius:20px;padding:16px;text-align:center;color:#ffe9a8;font-weight:700;line-height:1.7;background:#141f47}
-.copy{text-align:center;color:#9db0e8;font-size:12px;padding:8px 0 22px;line-height:1.7}
-</style></head><body><div class="wrap">
-<header class="hero">
-<span class="pill">🗝️ 이상한 나라의 놀이방 👑</span>
-<h1>♛ LUCY PLAYHOUSE ♛</h1>
-<p class="sub">루시 플레이하우스 ✦ 카드를 누르면 바로 열려요! ✦</p>
-<p class="sub2">🏡 놀이하우스 6곳</p>
-<img class="banner" src="https://lucyssam2000.github.io/lucy-play/assets/alice-banner.webp" alt="루시 플레이하우스">
-</header>
-<main class="grid">
-<a class="card" href="https://lucyssam2000.github.io/lucy-nj-house/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/house-nj.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🏡 루시의 뉴저지<br>하얀 집</h2><p class="desc">🎉 지금 문이 활짝 열렸어요!</p><div class="chips"><span class="chip">👗 드레스방</span><span class="chip">🫧 슬라임방</span><span class="chip">⌨️ 키캡 클리커방</span><span class="chip">🎨 미술방</span><span class="chip">🍽️ 다이닝룸</span><span class="chip">📻 음악감상실</span><span class="chip">🌙 별빛 다락방</span><span class="chip">🌳 뒷뜰 놀이터</span></div><span class="btn">🏡 문 열고 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-5th/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/fifthave.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🗽 루시와 뉴욕<br>5번가 쇼핑해요</h2><p class="desc">🍂 황금빛 가을 5번가 쇼핑 산책!</p><div class="chips"><span class="chip">🍂 5번가 산책</span><span class="chip">💎 부티크</span><span class="chip">🥯 베이글</span><span class="chip">🧁 컵케이크</span><span class="chip">🎹 FAO 피아노</span><span class="chip">🥟 딤섬</span><span class="chip">📸 스냅사진관</span></div><span class="btn">🛍️ 쇼핑하러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-paris/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/paris.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🇫🇷 루시의 파리<br>에어비앤비</h2><p class="desc">💙 마레 지구 파란 문 너머 파리 집 놀이방!</p><div class="chips"><span class="chip">🥖 블랑제리</span><span class="chip">📸 스냅사진관</span><span class="chip">🎨 미술방</span><span class="chip">👗 아틀리에</span><span class="chip">🎁 기념품샵</span></div><span class="btn">🇫🇷 파리 집에 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-cherry/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/cherry.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🌸 루시의 도쿄<br>마츠리</h2><p class="desc">🎌 벚꽃 흩날리는 작은 료칸 놀이방!</p><div class="chips"><span class="chip">🌸 벚꽃 정원</span><span class="chip">🔥 이로리 화로방</span><span class="chip">🍣 스시 교실</span><span class="chip">🎁 기념품 가챠</span><span class="chip">♨️ 노천탕</span></div><span class="btn">🌸 료칸에 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-como/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/como.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🌧️ 루시의 꼬모 별장</h2><p class="desc">🌧️ 비 내리는 호수 위 통나무 별장!</p><div class="chips"><span class="chip">🪟 통유리 응접실</span><span class="chip">🎲 보드게임</span><span class="chip">🎹 피아노·책장</span><span class="chip">🍲 통나무 주방</span><span class="chip">🛏️ 2층 침대방</span><span class="chip">📸 스냅사진관</span></div><span class="btn">🌧️ 별장에 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-montblanc/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/montblanc.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🏔️ 루시의 몽블랑<br>산장</h2><p class="desc">❄️ 눈 내리는 알프스 산장 여섯 방 놀이방!</p><div class="chips"><span class="chip">🔥 벽난로</span><span class="chip">🍫 퐁듀 주방</span><span class="chip">⛷️ 스키 리프트</span><span class="chip">🚂 산악 기차</span><span class="chip">🎁 선물 마켓</span><span class="chip">📸 스냅사진관</span></div><span class="btn">🏔️ 산장에 놀러 가기!</span></div></a>
-</main>
-<div class="foot">🏡 여섯 곳 모두 문이 활짝 열렸어요!<br>🗝️ 카드를 누르면 바로 놀러 가요. 미국·도시·별장 친구 집이 한눈에!</div>
-<div class="copy">@lucy_ssam_2000 · 학교·유치원·가정 무료<br>유료 강의/학원/재배포 금지</div>
-</div></body></html>
+@font-face{font-family:'Jua';src:url('assets/fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+</style>
+<link rel="stylesheet" href="styles.css?v=1.0">
+</head>
+<body data-theme="day" data-theme-mode="auto">
+<div id="watermark" class="watermark" aria-hidden="true"></div>
+
+<!-- ======================================================
+     저작권 3종 ① — 첫 방문 1회용 「사용 약속」 확인 모달
+     ====================================================== -->
+<div id="promise-modal" class="promise-modal" role="dialog" aria-modal="true" aria-labelledby="promise-title" hidden>
+  <div class="promise-card">
+    <div class="promise-heart" aria-hidden="true">🐇</div>
+    <h2 class="promise-title" id="promise-title">사용 약속</h2>
+    <div class="promise-pill free">학교·유치원·가정 무료</div>
+    <div class="promise-pill ban">유료 강의·학원·재배포 금지</div>
+    <button id="promise-ok" class="promise-btn" type="button">확인하고 시작</button>
+    <div class="promise-note">유료 강의·기관 사용은 인스타 DM 문의</div>
+    <div class="promise-copy">© 2027 루시쌤 (@lucy_ssam_2000)</div>
+  </div>
+</div>
+
+<!-- ======================================================
+     1. 입구 — 🌀 토끼굴로 쏙!
+     ====================================================== -->
+<section id="screen-entry" class="screen active" data-screen="entry">
+  <header class="room-bar">
+    <span class="brand-mini">🏡 루시의 플레이하우스</span>
+    <div class="bar-btns">
+      <button class="bar-btn theme-btn" type="button" data-theme-btn aria-label="배경 테마"><span class="bt-ico" data-theme-ico="">☀️</span><span class="bt-txt" data-theme-txt="">자동</span></button>
+      <button class="bar-btn sound-btn" type="button" data-sound-btn aria-label="효과음 켜기/끄기" aria-pressed="true" title="효과음 켜기/끄기">🔊</button>
+      <button class="bar-btn music-btn" type="button" data-music-btn aria-label="음악 상자 켜기/끄기" aria-pressed="false" title="🎵 음악 상자 켜기/끄기">🎵</button>
+    </div>
+  </header>
+  <div class="screen-body">
+    <div class="scene entry-scene" id="entry-scene">
+      <div class="scene-bg entry-bg"></div>
+      <div class="scene-tint tint-entry" aria-hidden="true"></div>
+      <div class="dust" id="entry-dust" aria-hidden="true"></div>
+      <div class="entry-sign">
+        <div class="entry-kicker">🌀 토끼굴로 쏙!</div>
+        <h1 class="entry-title">🏡 루시의 플레이하우스</h1>
+        <p class="entry-sub">시계토끼를 따라 여섯 개의 작은 집으로 떠나요</p>
+      </div>
+      <footer class="entry-foot">
+        <button id="enter-btn" class="enter-btn" type="button">🐇 토끼굴로 들어가기!</button>
+        <div class="copy-line"><span>© 2027 루시쌤 (@lucy_ssam_2000) ·</span><span>유료 강의·기관 사용은 인스타 DM 문의</span></div>
+      </footer>
+      <div class="plunge-flash" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     2. 허브 — 🌹 장미 미로 정원 (여섯 집 2×3 월드투어)
+     ====================================================== -->
+<section id="screen-hub" class="screen" data-screen="hub" hidden>
+  <header class="room-bar">
+    <span class="brand-mini"><span class="bm-full">🏡 루시의 플레이하우스</span><span class="bm-compact">🌹 장미 미로 정원</span></span>
+    <div class="bar-btns">
+      <button class="bar-btn back-btn" id="back-hole-btn" type="button" aria-label="토끼굴 입구로 돌아가기">← 토끼굴 입구</button>
+      <button class="bar-btn theme-btn" type="button" data-theme-btn aria-label="배경 테마"><span class="bt-ico" data-theme-ico="">☀️</span><span class="bt-txt" data-theme-txt="">자동</span></button>
+      <button class="bar-btn sound-btn" type="button" data-sound-btn aria-label="효과음 켜기/끄기" aria-pressed="true" title="효과음 켜기/끄기">🔊</button>
+      <button class="bar-btn music-btn" type="button" data-music-btn aria-label="음악 상자 켜기/끄기" aria-pressed="false" title="🎵 음악 상자 켜기/끄기">🎵</button>
+    </div>
+  </header>
+  <div class="screen-body">
+    <div class="scene hub-scene" id="hub-scene">
+      <div class="scene-bg hub-bg"></div>
+      <div class="scene-tint tint-hub" aria-hidden="true"></div>
+      <div class="sky-stars" id="hub-stars" aria-hidden="true"></div>
+      <div class="hub-moon" aria-hidden="true"></div>
+      <div class="lantern-glow lantern-a" aria-hidden="true"></div>
+      <div class="lantern-glow lantern-b" aria-hidden="true"></div>
+      <div class="fireflies" id="hub-fireflies" aria-hidden="true"></div>
+      <div class="hub-wrap">
+        <div class="hub-head">
+          <h2 class="hub-title" tabindex="-1">🌹 장미 미로 정원</h2>
+          <p class="hub-sub">여섯 개의 작은 집 문이 활짝 열려 있어요!</p>
+        </div>
+        <main class="house-grid" id="house-grid" aria-label="여섯 개의 집"></main>
+        <div class="copy-line hub-copy"><span>© 2027 루시쌤 (@lucy_ssam_2000) ·</span><span>유료 강의·기관 사용은 인스타 DM 문의</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     주인님 전용 비공개 통계 (?stats=1 로만 열림 · 아이들 화면에는 링크 없음)
+     ====================================================== -->
+<section id="screen-stats" class="screen stats-screen" hidden aria-label="주인님 비공개 통계">
+  <header class="room-bar">
+    <span class="brand-mini">📊 비공개 통계 · 이 기기 기록</span>
+    <div class="bar-btns">
+      <a class="bar-btn back-btn" href="./" aria-label="장미 미로 정원으로 돌아가기">← 정원으로</a>
+    </div>
+  </header>
+  <div class="stats-body">
+    <div class="stats-card">
+      <div class="stats-lock">🔒 주인님만 보는 비공개 기록 · 이 기기(localStorage)에만 저장</div>
+      <h1 class="stats-title">📊 루시의 플레이하우스 통계</h1>
+      <div class="stat-tiles">
+        <div class="stat-tile"><span class="st-ico" aria-hidden="true">🚪</span><b id="st-visits">0</b><span>방문 횟수</span></div>
+        <div class="stat-tile"><span class="st-ico" aria-hidden="true">⏱️</span><b id="st-dwell">0초</b><span>평균 머문 시간</span></div>
+        <div class="stat-tile"><span class="st-ico" aria-hidden="true">🖱️</span><b id="st-clicks">0</b><span>집 클릭 합계</span></div>
+      </div>
+    </div>
+    <div class="stats-card">
+      <h2 class="stats-h2">🏡 집별 클릭 순위</h2>
+      <div id="st-bars" class="st-bars"></div>
+      <div id="st-empty" class="st-empty" hidden>아직 기록이 없어요 — 이 기기에서 정원에 들어가 집을 눌러 보면 여기에 쌓여요!</div>
+    </div>
+    <div class="stats-card ga4-card">
+      <div class="ga4-ico" aria-hidden="true">📡</div>
+      <p class="ga4-note">전국 모든 방문자의 실시간 집계는 무료 Google Analytics(GA4) 측정 ID를 <code>analytics.js</code>의 <code>LUCY_GA4_ID</code> 한 줄에 넣으면 자동으로 연결됩니다!</p>
+      <div class="ga4-state" id="st-ga4">지금 상태: GA4 연결 안 됨 — 이 기기 기록만 보여요.</div>
+    </div>
+    <div class="stats-foot">
+      <button id="st-clear" class="stats-clear" type="button">🧹 이 기기 기록 지우기</button>
+      <div class="copy-line"><span>© 2027 루시쌤 (@lucy_ssam_2000) ·</span><span>유료 강의·기관 사용은 인스타 DM 문의</span></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="analytics.js?v=1.0"></script>
+<script src="js/playhouse.js?v=1.0"></script>
+</body>
+</html>
