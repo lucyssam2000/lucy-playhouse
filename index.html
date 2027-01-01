@@ -1,23 +1,42 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>루시 플레이하우스</title>
+<title>루시 플레이하우스 — 이상한 나라의 놀이방</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:linear-gradient(180deg,#fff0f6,#fff8e6 60%,#eef7ff);color:#5b4356}
-header{text-align:center;padding:40px 16px 6px}h1{margin:0;font-size:clamp(30px,7vw,54px);letter-spacing:-1px}p.sub{color:#a07d92;margin:10px 0 0;font-size:16px}
-.grid{max-width:1020px;margin:26px auto 46px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 12px 30px rgba(190,120,160,.20);border:3px solid #ffe3ef;transition:transform .15s}
-.card:hover{transform:translateY(-4px)}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.body{padding:18px 20px 22px}.card h2{margin:0 0 6px;font-size:22px}.card p{margin:0;color:#96788a;line-height:1.55}
-.btn{display:inline-block;margin-top:14px;background:#ff8fb8;color:#fff;font-weight:700;padding:10px 18px;border-radius:999px}
-footer{text-align:center;color:#c4a3b5;padding:0 16px 36px;font-size:13px;line-height:1.7}
-</style></head><body>
-<header><h1>🏡 루시 플레이하우스</h1><p class="sub">루시가 드리는 꿈의 집 여섯 채, 놀러 오세요</p></header>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#101b3d;color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.hero{border:3px solid #d9a441;border-radius:28px;background:linear-gradient(180deg,#1b2a5e,#141f47);padding:22px 16px 18px;text-align:center;box-shadow:0 0 0 4px #0c1430 inset}
+.pill{display:inline-block;background:#0f4d3f;border:2px solid #d9a441;color:#ffe9a8;font-weight:800;border-radius:999px;padding:7px 16px;font-size:14px}
+h1{margin:12px 0 4px;font-size:clamp(34px,8vw,58px);letter-spacing:2px;color:#f6c453;text-shadow:0 3px 0 #8a5a12}
+.sub{margin:4px 0;color:#ffd7ec;font-weight:700}.sub2{margin:2px 0 14px;color:#fff;font-weight:700}
+.banner{width:100%;border-radius:18px;display:block;border:2px solid #d9a441}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{display:block;text-decoration:none;background:#fff7e0;border:3px solid #d9a441;border-radius:22px;overflow:hidden;color:#5b4356}
+.ph{position:relative}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.open{position:absolute;top:8px;right:8px;background:#ffd34d;color:#6b4a00;font-weight:900;font-size:11px;padding:5px 10px;border-radius:999px;border:2px solid #fff3c4}
+.body{padding:12px 10px 14px;text-align:center}
+h2{margin:0 0 6px;font-size:clamp(16px,4.4vw,23px);line-height:1.25}
+.desc{margin:0 0 10px;font-weight:700;font-size:clamp(12px,3.4vw,15px);line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:#fff;border:2px solid #f3d9c8;border-radius:999px;padding:4px 9px;font-size:clamp(11px,3vw,13px);font-weight:700}
+.btn{display:block;margin-top:12px;background:linear-gradient(180deg,#ffe9a8,#ffc94d);color:#6b4a00;font-weight:900;padding:11px 8px;border-radius:999px;border:2px solid #d9a441;font-size:clamp(13px,3.6vw,16px)}
+.foot{margin:16px 0 8px;border:2px dashed #d9a441;border-radius:20px;padding:16px;text-align:center;color:#ffe9a8;font-weight:700;line-height:1.7;background:#141f47}
+.copy{text-align:center;color:#9db0e8;font-size:12px;padding:8px 0 22px;line-height:1.7}
+</style></head><body><div class="wrap">
+<header class="hero">
+<span class="pill">🗝️ 이상한 나라의 놀이방 👑</span>
+<h1>♛ LUCY PLAYHOUSE ♛</h1>
+<p class="sub">루시 플레이하우스 ✦ 카드를 누르면 바로 열려요! ✦</p>
+<p class="sub2">🏡 놀이하우스 6곳</p>
+<img class="banner" src="https://lucyssam2000.github.io/lucy-play/assets/alice-banner.webp" alt="루시 플레이하우스">
+</header>
 <main class="grid">
-<a class="card" href="https://lucyssam2000.github.io/lucy-nj-house/"><img src="https://lucyssam2000.github.io/lucy-play/assets/house-nj.webp" alt="루시의 뉴저지 하얀 집"><div class="body"><h2>루시의 뉴저지 하얀 집</h2><p>드레스방·슬라임방·미술방·별빛 다락방까지, 방마다 노는 하얀 삼층집</p><span class="btn">문 열고 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-5th/"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/fifthave.webp" alt="루시와 뉴욕 5번가 쇼핑해요"><div class="body"><h2>루시와 뉴욕 5번가 쇼핑해요</h2><p>5번가 부티크에서 가방·옷·구두 고르고 딤섬까지 먹는 쇼핑 산책</p><span class="btn">쇼핑하러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-paris/"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/paris.webp" alt="루시의 파리 에어비앤비"><div class="body"><h2>루시의 파리 에어비앤비</h2><p>블랑제리·스냅사진관·아틀리에·기념품샵이 있는 파리 집</p><span class="btn">파리 집에 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-cherry/"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/cherry.webp" alt="루시의 도쿄 마츠리"><div class="body"><h2>루시의 도쿄 마츠리</h2><p>벚꽃 료칸에서 스냅 사진, 꼬지 구이, 스시 클래스, 온천 족욕</p><span class="btn">마츠리 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-como/"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/como.webp" alt="루시의 꼬모 별장"><div class="body"><h2>루시의 꼬모 별장</h2><p>폭우 오는 꼬모 호수 별장 거실에서 아무것도 안 하고 쉬기</p><span class="btn">별장에 놀러 가기!</span></div></a>
-<a class="card" href="https://lucyssam2000.github.io/lucy-montblanc/"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/montblanc.webp" alt="루시의 몽블랑 산장"><div class="body"><h2>루시의 몽블랑 산장</h2><p>퐁듀·핫코코아·보드게임·스키·산악열차, 눈 덮인 샤모니 산장</p><span class="btn">산장에 놀러 가기!</span></div></a>
+<a class="card" href="https://lucyssam2000.github.io/lucy-nj-house/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/house-nj.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🏡 루시의 뉴저지<br>하얀 집</h2><p class="desc">🎉 지금 문이 활짝 열렸어요!</p><div class="chips"><span class="chip">👗 드레스방</span><span class="chip">🫧 슬라임방</span><span class="chip">⌨️ 키캡 클리커방</span><span class="chip">🎨 미술방</span><span class="chip">🍽️ 다이닝룸</span><span class="chip">📻 음악감상실</span><span class="chip">🌙 별빛 다락방</span><span class="chip">🌳 뒷뜰 놀이터</span></div><span class="btn">🏡 문 열고 놀러 가기!</span></div></a>
+<a class="card" href="https://lucyssam2000.github.io/lucy-5th/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/fifthave.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🗽 루시와 뉴욕<br>5번가 쇼핑해요</h2><p class="desc">🍂 황금빛 가을 5번가 쇼핑 산책!</p><div class="chips"><span class="chip">🍂 5번가 산책</span><span class="chip">💎 부티크</span><span class="chip">🥯 베이글</span><span class="chip">🧁 컵케이크</span><span class="chip">🎹 FAO 피아노</span><span class="chip">🥟 딤섬</span><span class="chip">📸 스냅사진관</span></div><span class="btn">🛍️ 쇼핑하러 가기!</span></div></a>
+<a class="card" href="https://lucyssam2000.github.io/lucy-paris/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/paris.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🇫🇷 루시의 파리<br>에어비앤비</h2><p class="desc">💙 마레 지구 파란 문 너머 파리 집 놀이방!</p><div class="chips"><span class="chip">🥖 블랑제리</span><span class="chip">📸 스냅사진관</span><span class="chip">🎨 미술방</span><span class="chip">👗 아틀리에</span><span class="chip">🎁 기념품샵</span></div><span class="btn">🇫🇷 파리 집에 놀러 가기!</span></div></a>
+<a class="card" href="https://lucyssam2000.github.io/lucy-cherry/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/cherry.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🌸 루시의 도쿄<br>마츠리</h2><p class="desc">🎌 벚꽃 흩날리는 작은 료칸 놀이방!</p><div class="chips"><span class="chip">🌸 벚꽃 정원</span><span class="chip">🔥 이로리 화로방</span><span class="chip">🍣 스시 교실</span><span class="chip">🎁 기념품 가챠</span><span class="chip">♨️ 노천탕</span></div><span class="btn">🌸 료칸에 놀러 가기!</span></div></a>
+<a class="card" href="https://lucyssam2000.github.io/lucy-como/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/como.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🌧️ 루시의 꼬모 별장</h2><p class="desc">🌧️ 비 내리는 호수 위 통나무 별장!</p><div class="chips"><span class="chip">🪟 통유리 응접실</span><span class="chip">🎲 보드게임</span><span class="chip">🎹 피아노·책장</span><span class="chip">🍲 통나무 주방</span><span class="chip">🛏️ 2층 침대방</span><span class="chip">📸 스냅사진관</span></div><span class="btn">🌧️ 별장에 놀러 가기!</span></div></a>
+<a class="card" href="https://lucyssam2000.github.io/lucy-montblanc/"><div class="ph"><img src="https://lucyssam2000.github.io/lucy-play/assets/thumbs/montblanc.webp" alt=""><span class="open">OPEN NOW</span></div><div class="body"><h2>🏔️ 루시의 몽블랑<br>산장</h2><p class="desc">❄️ 눈 내리는 알프스 산장 여섯 방 놀이방!</p><div class="chips"><span class="chip">🔥 벽난로</span><span class="chip">🍫 퐁듀 주방</span><span class="chip">⛷️ 스키 리프트</span><span class="chip">🚂 산악 기차</span><span class="chip">🎁 선물 마켓</span><span class="chip">📸 스냅사진관</span></div><span class="btn">🏔️ 산장에 놀러 가기!</span></div></a>
 </main>
-<footer>@lucy_ssam_2000 · 학교·유치원·가정 무료<br>유료 강의/학원/재배포 금지</footer>
-</body></html>
+<div class="foot">🏡 여섯 곳 모두 문이 활짝 열렸어요!<br>🗝️ 카드를 누르면 바로 놀러 가요. 미국·도시·별장 친구 집이 한눈에!</div>
+<div class="copy">@lucy_ssam_2000 · 학교·유치원·가정 무료<br>유료 강의/학원/재배포 금지</div>
+</div></body></html>
