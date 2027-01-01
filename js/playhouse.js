@@ -1,8 +1,11 @@
 /* ============================================================
-   🏡 루시의 플레이하우스 — standalone 6-house world-tour portal · v2.0
+   🏡 루시의 플레이하우스 — standalone 6-house world-tour portal · v2.1
    · 🌀 토끼굴 입구 → 🌹 장미 미로 정원 (위에서 내려다본 수채화 미로)
    · 여섯 집은 미로 속 빈 광장 좌표(houses.json → pos.portrait/wide)에
      작은 원형 메달리온으로 놓이고, 가운데 분수 광장엔 루시 & 시계토끼.
+   · v2.1: 메달리온을 누르면 요술봉 '따르릉~' 차임과 함께 루시 & 시계토끼가
+     분수 광장에서 그 집으로 반짝 가루를 흘리며 달려가 그 집을 열어요.
+     (돌아오면 — 뒤로가기·bfcache — 분수 광장에 다시 서 있어요.)
    · houses.json 만 고치면 여섯 집과 자리가 바뀝니다.
    · 화면에는 아무 방문자 수 표시도 없습니다. (analytics.js는 조용히 기록만)
    ============================================================ */
@@ -66,7 +69,7 @@
   }
 
   /* ------------------------------------------------------------
-     🔊 소리 — 부드러운 Web Audio 만 (whoosh·차임·문 두드리기·오르골)
+     🔊 소리 — 부드러운 Web Audio 만 (whoosh·반짝 차임·요술봉 차임·오르골)
      ------------------------------------------------------------ */
   var Sound = (function () {
     var ctx = null, master = null, sfx = null, mus = null;
@@ -151,20 +154,17 @@
       for (var i = 0; i < notes.length; i++) bell(notes[i], t0 + 0.18 + i * 0.11, 0.075, 1.4, sfx);
     }
 
-    /* 🚪 집 문 두드리기 — 톡 톡 */
-    function knock() {
-      var c = ensure(); if (!c || !soundOn) return;
-      var t0 = c.currentTime + 0.01;
-      [0, 0.13].forEach(function (d, i) {
-        var o = c.createOscillator(); o.type = 'sine';
-        o.frequency.setValueAtTime(190 - i * 16, t0 + d);
-        o.frequency.exponentialRampToValueAtTime(108, t0 + d + 0.09);
-        var g = c.createGain();
-        g.gain.setValueAtTime(0.0001, t0 + d);
-        g.gain.exponentialRampToValueAtTime(0.15, t0 + d + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.13);
-        o.connect(g); g.connect(sfx); o.start(t0 + d); o.stop(t0 + d + 0.18);
-      });
+    /* 🪄 요술봉 '따르릉~' — 하늘하늘 오르는 오르골 아르페지오 (둔탁한 두드림 없음) */
+    function fairyChime() {
+      var c = ensure(); if (!c || !soundOn) return; unlock();
+      var t0 = c.currentTime + 0.015;
+      var notes = [1046.5, 1318.5, 1568.0, 1760.0, 2093.0, 2637.0]; /* C6 E6 G6 A6 C7 E7 */
+      for (var i = 0; i < notes.length; i++) {
+        bell(notes[i], t0 + i * 0.058, 0.056 + i * 0.003, 0.95 + i * 0.09, sfx);
+      }
+      /* 아주 여린 반짝임 두 방울 */
+      bell(3136.0, t0 + 0.38, 0.02, 0.8, sfx);
+      bell(3520.0, t0 + 0.47, 0.016, 0.85, sfx);
     }
 
     /* 🐇토끼굴로 되돌아가기 — 내려가는 작은 차임 */
@@ -248,7 +248,7 @@
     return {
       unlock: unlock,
       whooshChime: whooshChime,
-      knock: knock,
+      fairyChime: fairyChime,
       popDown: popDown,
       softPop: softPop,
       toggleSound: function () { return setSound(!soundOn); },
@@ -445,15 +445,19 @@
       var pin = document.createElement('a');
       pin.className = 'house-pin';
       pin.href = h.url;
-      pin.target = '_blank';
       pin.rel = 'noopener';
       pin.dataset.houseId = h.id;
       pin.dataset.houseName = h.name;
-      pin.setAttribute('aria-label', h.name + ' — ' + (h.desc || '') + ' (새 창에서 열려요)');
+      pin.setAttribute('aria-label', h.name + ' — ' + (h.desc || '') + ' (누르면 시계토끼가 달려가 그 집을 열어요)');
       if (h.accent) pin.style.setProperty('--accent', h.accent);
       if (h.accentDeep) pin.style.setProperty('--accent-deep', h.accentDeep);
       pin.style.setProperty('--bd', (-(i * 0.55)).toFixed(2) + 's');
       pin.style.setProperty('--bt', (4.4 + (i % 3) * 0.35).toFixed(2) + 's');
+
+      /* v2.1 밤 황금 스포트라이트 — 메달리온 뒤에서 은은하게 번지는 무대 조명 */
+      var spot = el('span', 'pin-spot');
+      spot.setAttribute('aria-hidden', 'true');
+      pin.appendChild(spot);
 
       var fl = el('span', 'pin-float');
       var medal = el('span', 'pin-medal');
@@ -525,9 +529,12 @@
   }
 
   function placeHero() {
+    var f = fountainPos();
+    var spot = $('#fountain-spot');
+    if (spot) { spot.style.left = f.x + '%'; spot.style.top = f.y + '%'; }
+    if (running) return; /* 달려가는 중에는 화면 폭이 바뀌어도 멈추지 않게 */
     var hero = $('#hub-hero');
     if (!hero) return;
-    var f = fountainPos();
     hero.style.left = f.x + '%';
     hero.style.top = f.y + '%';
   }
@@ -584,6 +591,134 @@
   function scheduleLayout() {
     if (layoutRaf) return;
     layoutRaf = requestAnimationFrame(function () { layoutRaf = 0; applyLayout(); });
+  }
+
+  /* ------------------------------------------------------------
+     🏃‍♀️💨 v2.1 — 메달리온을 누르면 루시 & 시계토끼가 분수 광장에서
+     그 집 메달리온까지 반짝 금빛 가루를 흘리며 달려가요.
+     도착하면 같은 탭으로 그 집을 열고(팝업 차단 없음),
+     뒤로가기·페이지 복원·앱 복귀 때는 분수 광장으로 쏙 되돌아와요.
+     ------------------------------------------------------------ */
+  var running = false;
+  var runRaf = 0, runTimer = 0, runAnim = null;
+
+  function clearRunDust() {
+    var layer = $('#run-dust-layer');
+    if (layer) layer.innerHTML = '';
+  }
+
+  function resetHeroPosition() {
+    if (runAnim) { try { runAnim.cancel(); } catch (e) {} runAnim = null; }
+    if (runRaf) { cancelAnimationFrame(runRaf); runRaf = 0; }
+    if (runTimer) { clearTimeout(runTimer); runTimer = 0; }
+    running = false;
+    $$('.house-pin.is-target').forEach(function (p) { p.classList.remove('is-target'); });
+    clearRunDust();
+    var inner = $('#hub-hero .hero-inner');
+    if (inner) inner.style.transform = '';
+    var hero = $('#hub-hero');
+    var f = fountainPos();
+    if (hero) { hero.style.left = f.x + '%'; hero.style.top = f.y + '%'; }
+    var spot = $('#fountain-spot');
+    if (spot) { spot.style.left = f.x + '%'; spot.style.top = f.y + '%'; }
+  }
+
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  function runToHouse(pin, href) {
+    if (running) return;
+    var hero = $('#hub-hero');
+    var inner = hero ? $('.hero-inner', hero) : null;
+    var stage = $('#maze-stage');
+    var layer = $('#run-dust-layer');
+    if (!hero || !inner || !stage || !inner.animate) {
+      try { window.location.assign(href); } catch (e) { window.location.href = href; }
+      return;
+    }
+
+    running = true;
+    var still = reduceMotion;
+    var duration = still ? 120 : 850;
+
+    var ex = parseFloat(pin.style.left), ey = parseFloat(pin.style.top);
+    if (!isFinite(ex) || !isFinite(ey)) {
+      var h = null, list = sortedHouses();
+      for (var k = 0; k < list.length; k++) if (list[k].id === pin.dataset.houseId) h = list[k];
+      var pp = housePos(h || {});
+      ex = pp.x; ey = pp.y;
+    }
+
+    pin.classList.add('is-target');
+
+    var sr = stage.getBoundingClientRect();
+    var hr = hero.getBoundingClientRect();
+    var startCx = hr.x + hr.width / 2 - sr.x;
+    var startCy = hr.y + hr.height / 2 - sr.y;
+    var targetCx = ex / 100 * sr.width;
+    var targetCy = ey / 100 * sr.height;
+    var dx = targetCx - startCx, dy = targetCy - startCy;
+    var dir = dx < -1 ? -1 : 1; /* 달려가는 쪽을 바라보게 (왼쪽이면 좌우 반전) */
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var hops = Math.max(2, Math.min(4, Math.round(dist / 70)));
+    var hopH = Math.max(8, hr.height * 0.2);
+
+    var frames = [];
+    var N = still ? 2 : 30;
+    for (var i = 0; i <= N; i++) {
+      var p = i / N, e = easeInOut(p);
+      var hop = still ? 0 : Math.abs(Math.sin(e * Math.PI * hops)) * hopH * (1 - e * 0.3);
+      frames.push({ transform: 'translate(' + (dx * e).toFixed(2) + 'px,' + (dy * e - hop).toFixed(2) + 'px) scaleX(' + dir + ')' });
+    }
+
+    if (layer) layer.innerHTML = '';
+    var t0 = 0, lastDust = -1e9, done = false;
+
+    function finish() {
+      if (done) return; done = true;
+      if (runRaf) { cancelAnimationFrame(runRaf); runRaf = 0; }
+      if (runTimer) { clearTimeout(runTimer); runTimer = 0; }
+      /* 도착: 스프라이트를 그 집 자리에 딱 서게 해 둔 다음 달리기를 벗김 */
+      hero.style.left = ex + '%';
+      hero.style.top = ey + '%';
+      if (runAnim) { try { runAnim.cancel(); } catch (e) {} runAnim = null; }
+      inner.style.transform = '';
+      clearRunDust();
+      pin.classList.remove('is-target');
+      /* 같은 탭 이동 — 팝업 차단 없이 PWA·모바일 크롬 모두에서 안전 */
+      try { window.location.assign(href); }
+      catch (e) { try { window.location.href = href; } catch (e2) {} }
+      /* 페이지가 늦게 넘어가도 두 번 달리지 않게 잠금은 잠시 뒤 풀기 (보통은 바로 넘어감) */
+      runTimer = setTimeout(function () { running = false; runTimer = 0; }, 4000);
+    }
+
+    function tick(now) {
+      if (done) return;
+      if (!t0) t0 = now;
+      if (!still && layer && now - lastDust > 40) {
+        lastDust = now;
+        var t = Math.min(1, (now - t0) / duration);
+        var e = easeInOut(t);
+        var hop = Math.abs(Math.sin(e * Math.PI * hops)) * hopH * (1 - e * 0.3);
+        var px = startCx + dx * e + (Math.random() * 12 - 6);
+        var py = startCy + dy * e - hop + hr.height * 0.3 + (Math.random() * 10 - 5);
+        var d = el('span', 'run-dust' + (Math.random() < 0.36 ? ' star' : ''));
+        d.style.left = px.toFixed(1) + 'px';
+        d.style.top = py.toFixed(1) + 'px';
+        layer.appendChild(d);
+        d.addEventListener('animationend', function () { if (d.parentNode) d.parentNode.removeChild(d); });
+      }
+      if (now - t0 < duration + 80) runRaf = requestAnimationFrame(tick);
+      else runRaf = 0;
+    }
+    if (!still) runRaf = requestAnimationFrame(tick);
+
+    try {
+      runAnim = inner.animate(frames, { duration: duration, easing: 'linear', fill: 'forwards' });
+      runAnim.onfinish = finish;
+      runTimer = setTimeout(finish, duration + 220); /* 혹시 onfinish가 오지 않을 때 안전장치 */
+    } catch (e) {
+      finish();
+    }
   }
 
   function loadHouses() {
@@ -715,6 +850,7 @@
   function returnToHole() {
     if (busy) return;
     busy = true;
+    if (running) resetHeroPosition();
     Sound.unlock();
     Sound.popDown();
     pauseDwell();
@@ -900,13 +1036,19 @@
       map.addEventListener('click', function (ev) {
         var pin = ev.target && ev.target.closest ? ev.target.closest('.house-pin') : null;
         if (!pin) return;
+        /* 새 탭으로 열기(Ctrl/Cmd/Shift/Alt+클릭)는 브라우저 기본 동작을 살려 둠 */
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        if (running) return;
         Sound.unlock();
-        Sound.knock();
+        Sound.fairyChime();
         track('house_click', {
           house_id: pin.dataset.houseId,
           house_name: pin.dataset.houseName,
           theme: document.body.getAttribute('data-theme')
         });
+        var href = pin.getAttribute('href');
+        if (href) runToHouse(pin, href);
       });
     }
 
@@ -933,6 +1075,10 @@
       showHub(false, 'same_day_auto');
     }
 
+    /* 뒤로가기·페이지 복원(bfcache)·앱 복귀 → 루시 & 시계토끼를 분수 광장으로 쏙 */
+    window.addEventListener('pageshow', function () { if (hubActive()) resetHeroPosition(); });
+    window.addEventListener('popstate', function () { if (hubActive()) resetHeroPosition(); });
+
     /* 시간이 흐르면 자동 테마 갱신 */
     setInterval(function () { if (themeMode === 'auto') applyTheme(); }, 30000);
     document.addEventListener('visibilitychange', function () {
@@ -942,6 +1088,7 @@
       } else {
         Sound.onVisible();
         if (themeMode === 'auto') applyTheme();
+        if (hubActive()) resetHeroPosition();
         startDwell();
       }
     });
@@ -964,7 +1111,11 @@
       seenRabbitHoleToday: seenRabbitHoleToday,
       flushDwell: flushDwell,
       layout: layoutName,
-      refreshLayout: applyLayout
+      refreshLayout: applyLayout,
+      runToHouse: runToHouse,
+      resetHeroPosition: resetHeroPosition,
+      isRunning: function () { return running; },
+      chime: function () { Sound.unlock(); Sound.fairyChime(); }
     };
   }
 
