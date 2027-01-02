@@ -75,9 +75,10 @@
      ------------------------------------------------------------ */
   var Sound = (function () {
     var ctx = null, master = null, sfx = null, mus = null;
-    var soundOn = true, musicOn = false;
+    /* 🔇 v2.4 — 모든 앱은 소리 OFF에서 시작 (사용자가 직접 켤 때만) */
+    var soundOn = false, musicOn = false;
     var musicTimer = null, nextNoteTime = 0, step = 0;
-    var hiddenPaused = false;
+    var MASTER_ON = 0.9, MUS_ON = 0.75;
 
     /* 음악 상자 8마디 (C – Am – F – G – C – Em – F – G) */
     var BARS = [
@@ -95,16 +96,30 @@
       if (!AC) return null;
       try {
         ctx = new AC();
-        master = ctx.createGain(); master.gain.value = soundOn ? 0.9 : 0.0001; master.connect(ctx.destination);
-        sfx = ctx.createGain(); sfx.gain.value = 1; sfx.connect(master);
-        mus = ctx.createGain(); mus.gain.value = 0.0001; mus.connect(master);
+        master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+        sfx = ctx.createGain(); sfx.gain.value = soundOn ? 1 : 0; sfx.connect(master);
+        mus = ctx.createGain(); mus.gain.value = 0; mus.connect(master);
       } catch (e) { ctx = null; }
       return ctx;
     }
 
+    /* 🔇 v2.4 — 소리·음악 문을 한 곳에서 여닫는다 (즉시 0, 페이드 잔향 없음) */
+    function applyGains() {
+      if (!ctx || !master) return;
+      var t = ctx.currentTime;
+      var mv = (soundOn || musicOn) ? MASTER_ON : 0, sv = soundOn ? 1 : 0, uv = musicOn ? MUS_ON : 0;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(mv, t); master.gain.value = mv;
+      sfx.gain.cancelScheduledValues(t);
+      sfx.gain.setValueAtTime(sv, t); sfx.gain.value = sv;
+      mus.gain.cancelScheduledValues(t);
+      mus.gain.setValueAtTime(uv, t); mus.gain.value = uv;
+    }
+
     function unlock() {
       var c = ensure();
-      if (c && c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+      /* 소리·음악이 모두 OFF면 컨텍스트를 깨우지 않는다 */
+      if (c && c.state === 'suspended' && (soundOn || musicOn)) { try { c.resume(); } catch (e) {} }
       if (c && musicOn && !musicTimer) startScheduler();
     }
 
@@ -208,44 +223,34 @@
 
     function setSound(on) {
       soundOn = !!on;
-      if (ctx && master) {
-        var t = ctx.currentTime;
-        master.gain.cancelScheduledValues(t);
-        master.gain.setTargetAtTime(soundOn ? 0.9 : 0.0001, t, 0.05);
-      }
+      if (soundOn) { ensure(); unlock(); }
+      applyGains();
+      if (!soundOn) { /* 🔇 효과음 OFF — 이미 울린 소리까지 즉시 0 */ }
       return soundOn;
     }
 
     function setMusic(on) {
-      var c = ensure();
       musicOn = !!on;
+      var c = ensure();
       if (!c) return musicOn;
-      unlock();
-      var t = c.currentTime;
-      mus.gain.cancelScheduledValues(t);
+      applyGains();
       if (musicOn) {
-        mus.gain.setValueAtTime(0.0001, t);
-        mus.gain.exponentialRampToValueAtTime(0.75, t + 0.7);
+        unlock();
         step = step || 0;
         startScheduler();
-      } else {
-        mus.gain.setTargetAtTime(0.0001, t, 0.18);
-        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-      }
+      } else if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
       return musicOn;
     }
 
-    /* 앱 전환·홈 버튼 → 소리 즉시 멈춤, 돌아오면 다시 */
-    function onHidden() {
-      if (!ctx) return;
-      hiddenPaused = true;
-      try { ctx.suspend(); } catch (e) {}
+    /* 🔇 v2.4 — 앱을 숨기거나 닫을 때: 모든 소리 즉시 정지 + 다시 열어도 저절로 켜지지 않음 */
+    function silence() {
+      soundOn = false; musicOn = false;
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      applyGains();
+      try { if (ctx && ctx.state === 'running') ctx.suspend(); } catch (e) {}
     }
-    function onVisible() {
-      if (!ctx || !hiddenPaused) return;
-      hiddenPaused = false;
-      try { ctx.resume(); } catch (e) {}
-    }
+    function onHidden() { silence(); }
+    function onVisible() { /* 돌아와도 조용 — 사용자가 버튼을 눌러야 다시 켜진다 */ }
 
     return {
       unlock: unlock,
@@ -257,6 +262,7 @@
       toggleMusic: function () { return setMusic(!musicOn); },
       isSoundOn: function () { return soundOn; },
       isMusicOn: function () { return musicOn; },
+      silence: silence,
       onHidden: onHidden,
       onVisible: onVisible
     };
@@ -634,6 +640,7 @@
     var stage = $('#maze-stage');
     var layer = $('#run-dust-layer');
     if (!hero || !inner || !stage || !inner.animate) {
+      try { Sound.silence(); } catch (e) {}
       try { window.location.assign(href); } catch (e) { window.location.href = href; }
       return;
     }
@@ -687,6 +694,7 @@
       clearRunDust();
       pin.classList.remove('is-target');
       /* 같은 탭 이동 — 팝업 차단 없이 PWA·모바일 크롬 모두에서 안전 */
+      try { Sound.silence(); } catch (e) {}   /* 🔇 문 나가기 전에 그 집의 음악·소리 즉시 정지 */
       try { window.location.assign(href); }
       catch (e) { try { window.location.href = href; } catch (e2) {} }
       /* 페이지가 늦게 넘어가도 두 번 달리지 않게 잠금은 잠시 뒤 풀기 (보통은 바로 넘어감) */
@@ -1168,16 +1176,18 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         Sound.onHidden();
+        syncSoundUI(); syncMusicUI();
         flushDwell();
       } else {
         Sound.onVisible();
+        syncSoundUI(); syncMusicUI();
         if (themeMode === 'auto') applyTheme();
         if (hubActive()) resetHeroPosition();
         startDwell();
       }
     });
-    window.addEventListener('pagehide', function () { flushDwell(); });
-    window.addEventListener('beforeunload', function () { flushDwell(); });
+    window.addEventListener('pagehide', function () { Sound.silence(); syncSoundUI(); syncMusicUI(); flushDwell(); });
+    window.addEventListener('beforeunload', function () { Sound.silence(); syncSoundUI(); syncMusicUI(); flushDwell(); });
 
     /* 첫 터치에 오디오 준비 */
     var wake = function () { Sound.unlock(); };
