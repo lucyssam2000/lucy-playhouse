@@ -1,18 +1,18 @@
 /* ============================================================
-   🏡 루시의 플레이하우스 — PWA 서비스 워커 (v2.2)
+   🏡 루시의 플레이하우스 — PWA 서비스 워커 (v2.3)
    · HTML · houses.json · analytics.js · manifest · ?v= 붙은 요청
      → 언제나 네트워크 먼저! (절대 낡은 버전을 보여 주지 않습니다)
    · 그림·글꼴 같은 정적 자산 → 캐시 먼저(부드러운 캐시 대체) +
      뒤에서 조용히 새 버전으로 갱신 (stale-while-revalidate)
    · 오프라인일 때는 마지막으로 받아 둔 화면을 보여 줍니다.
    ============================================================ */
-const CACHE_NAME = 'lucy-playhouse-v2.2';
+const CACHE_NAME = 'lucy-playhouse-v2.3';
 const CORE = [
   './',
   './index.html',
-  './styles.css?v=2.2',
-  './js/playhouse.js?v=2.2',
-  './analytics.js?v=2.2',
+  './styles.css?v=2.3',
+  './js/playhouse.js?v=2.3',
+  './analytics.js?v=2.3',
   './houses.json',
   './manifest.webmanifest',
   './assets/hub-rose-maze.webp',
@@ -25,13 +25,13 @@ const CORE = [
   './assets/thumbs/cherry.webp',
   './assets/thumbs/como.webp',
   './assets/thumbs/montblanc.webp',
-  './assets/favicon-32.png?v=2.2',
-  './assets/favicon-48.png?v=2.2',
-  './assets/icon-192.png?v=2.2',
-  './assets/icon-512.png?v=2.2',
-  './assets/icon-maskable-192.png?v=2.2',
-  './assets/icon-maskable-512.png?v=2.2',
-  './assets/apple-touch-icon.png?v=2.2'
+  './assets/favicon-32.png?v=2.3',
+  './assets/favicon-48.png?v=2.3',
+  './assets/icon-192.png?v=2.3',
+  './assets/icon-512.png?v=2.3',
+  './assets/icon-maskable-192.png?v=2.3',
+  './assets/icon-maskable-512.png?v=2.3',
+  './assets/apple-touch-icon.png?v=2.3'
 ];
 
 /* 항상 최신을 먼저 확인할 경로 (network-first) */
@@ -74,7 +74,7 @@ self.addEventListener('fetch', (event) => {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
 
-  const hasQuery = !!(url.search && url.search.length > 1); /* ?v=2.2 · ?ts= 등은 늘 최신 확인 */
+  const hasQuery = !!(url.search && url.search.length > 1); /* ?v=2.3 · ?ts= 등은 늘 최신 확인 */
   const isNetworkFirst = req.mode === 'navigate' || hasQuery ||
     NETWORK_FIRST.some((rx) => rx.test(url.pathname));
 

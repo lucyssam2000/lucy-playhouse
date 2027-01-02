@@ -1,11 +1,13 @@
 /* ============================================================
-   🏡 루시의 플레이하우스 — standalone 6-house world-tour portal · v2.1
+   🏡 루시의 플레이하우스 — standalone 6-house world-tour portal · v2.3
    · 🌀 토끼굴 입구 → 🌹 장미 미로 정원 (위에서 내려다본 수채화 미로)
    · 여섯 집은 미로 속 빈 광장 좌표(houses.json → pos.portrait/wide)에
      작은 원형 메달리온으로 놓이고, 가운데 분수 광장엔 루시 & 시계토끼.
    · v2.1: 메달리온을 누르면 요술봉 '따르릉~' 차임과 함께 루시 & 시계토끼가
      분수 광장에서 그 집으로 반짝 가루를 흘리며 달려가 그 집을 열어요.
      (돌아오면 — 뒤로가기·bfcache — 분수 광장에 다시 서 있어요.)
+   · v2.3: 토끼굴을 지나 장미 미로 정원에 도착하면 아주 간단한
+     '📜 놀이 지침서' 팝업이 톡! (하루 한 번 자동 · 정원 상단 ❓ 버튼으로 다시 보기)
    · houses.json 만 고치면 여섯 집과 자리가 바뀝니다.
    · 화면에는 아무 방문자 수 표시도 없습니다. (analytics.js는 조용히 기록만)
    ============================================================ */
@@ -750,6 +752,58 @@
   }
 
   /* ------------------------------------------------------------
+     📜 놀이 지침서 팝업 — 🌀 토끼굴을 지나 🌹 장미 미로 정원에 도착하면 톡!
+     · 토끼굴에서 막 도착하면(← 토끼굴 입구로 다시 놀 때도) 뜨고,
+       같은 날 바로 정원으로 들어온 날에는 하루에 한 번만 자동으로 떠요.
+     · 정원 상단 ❓ 버튼으로 언제든 다시 열 수 있어요.
+     ------------------------------------------------------------ */
+  var GUIDE_KEY = 'lucy_playhouse_guide_seen_date';
+  var guideModal = null, guideTimer = 0, guideHideTimer = 0, guideOpen = false;
+
+  function seenGuideToday() {
+    try { return localStorage.getItem(GUIDE_KEY) === todayStr(); } catch (e) { return false; }
+  }
+  function markGuideToday() {
+    try { localStorage.setItem(GUIDE_KEY, todayStr()); } catch (e) {}
+  }
+
+  function openGuide(source) {
+    if (!guideModal) return;
+    if (guideTimer) { clearTimeout(guideTimer); guideTimer = 0; }
+    if (guideHideTimer) { clearTimeout(guideHideTimer); guideHideTimer = 0; }
+    if (guideOpen) return;
+    guideOpen = true;
+    markGuideToday();
+    guideModal.hidden = false;
+    requestAnimationFrame(function () { guideModal.classList.add('show'); });
+    var ok = $('#guide-ok');
+    if (ok) setTimeout(function () { try { ok.focus({ preventScroll: true }); } catch (e) {} }, 80);
+    track('guide_open', { source: source || 'help_button' });
+  }
+
+  function closeGuide() {
+    if (!guideModal || !guideOpen) return;
+    guideOpen = false;
+    guideModal.classList.remove('show');
+    if (guideHideTimer) clearTimeout(guideHideTimer);
+    guideHideTimer = setTimeout(function () {
+      guideHideTimer = 0;
+      if (!guideOpen) guideModal.hidden = true;
+    }, 280);
+    var hubBtn = $('#guide-btn');
+    if (hubBtn && hubActive()) { try { hubBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* 토끼굴로 돌아갈 때: 아직 뜨지 않은 지침서 예약을 취소하고, 떠 있으면 조용히 닫아요 */
+  function cancelGuide() {
+    if (guideTimer) { clearTimeout(guideTimer); guideTimer = 0; }
+    if (!guideOpen) return;
+    guideOpen = false;
+    if (guideHideTimer) { clearTimeout(guideHideTimer); guideHideTimer = 0; }
+    if (guideModal) { guideModal.classList.remove('show'); guideModal.hidden = true; }
+  }
+
+  /* ------------------------------------------------------------
      ⏱️ 머문 시간 기록 — 정원(hub)에 머문 시간을 화면을 떠날 때 기록
      ------------------------------------------------------------ */
   var dwellStart = null, dwellAcc = 0;
@@ -803,6 +857,17 @@
     }
     scheduleLayout();
 
+    /* 📜 놀이 지침서 — 토끼굴에서 막 도착했거나, 오늘 처음 정원에 온 것이면 톡! */
+    if (source === 'rabbit_hole' || !seenGuideToday()) {
+      var landed = !!(animate && !reduceMotion && hubScene && hubScene.animate);
+      var guideDelay = source === 'rabbit_hole' ? (landed ? 980 : 520) : 420;
+      if (guideTimer) clearTimeout(guideTimer);
+      guideTimer = setTimeout(function () {
+        guideTimer = 0;
+        if (hubActive()) openGuide(source === 'rabbit_hole' ? 'rabbit_hole' : 'first_today');
+      }, guideDelay);
+    }
+
     track('portal_enter', { source: source || 'rabbit_hole', theme: document.body.getAttribute('data-theme') });
     dwellAcc = 0;
     dwellStart = null;
@@ -812,6 +877,7 @@
   }
 
   function showEntry(animate) {
+    cancelGuide();
     flushDwell();
     hubScreen.hidden = true;
     hubScreen.classList.remove('active');
@@ -850,6 +916,7 @@
   function returnToHole() {
     if (busy) return;
     busy = true;
+    cancelGuide(); /* 돌아가는 중에 지침서가 뒤늦게 튀어나오지 않게 예약도 취소 */
     if (running) resetHeroPosition();
     Sound.unlock();
     Sound.popDown();
@@ -1031,6 +1098,23 @@
     var backBtn = $('#back-hole-btn');
     if (backBtn) backBtn.addEventListener('click', returnToHole);
 
+    /* 📜 놀이 지침서 팝업 — 버튼·바깥 톡·Esc 로 닫기, 정원 상단 ❓ 로 다시 열기 */
+    guideModal = $('#guide-modal');
+    if (guideModal) {
+      guideModal.addEventListener('click', function (ev) {
+        if (ev.target === guideModal) closeGuide(); /* 어두운 바깥을 톡 누르면 닫기 */
+      });
+    }
+    var guideOk = $('#guide-ok');
+    if (guideOk) guideOk.addEventListener('click', function () { Sound.unlock(); closeGuide(); });
+    var guideBtn = $('#guide-btn');
+    if (guideBtn) guideBtn.addEventListener('click', function () {
+      Sound.unlock(); Sound.softPop(); openGuide('help_button');
+    });
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Escape' || ev.key === 'Esc') && guideOpen) { ev.preventDefault(); closeGuide(); }
+    });
+
     var map = $('#house-map');
     if (map) {
       map.addEventListener('click', function (ev) {
@@ -1109,6 +1193,10 @@
       theme: function () { return document.body.getAttribute('data-theme'); },
       setThemeMode: function (m) { if (MODES.indexOf(m) >= 0) { themeMode = m; applyTheme(); } },
       seenRabbitHoleToday: seenRabbitHoleToday,
+      openGuide: function () { openGuide('debug'); },
+      closeGuide: closeGuide,
+      isGuideOpen: function () { return guideOpen; },
+      seenGuideToday: seenGuideToday,
       flushDwell: flushDwell,
       layout: layoutName,
       refreshLayout: applyLayout,

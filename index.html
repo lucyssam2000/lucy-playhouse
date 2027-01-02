@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://lucyssam2000.github.io/lucy-playhouse/">
 <meta property="og:image" content="https://lucyssam2000.github.io/lucy-playhouse/assets/hub-rose-maze-wide.webp">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2.2">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2.2">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2.2">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2.2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2.3">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2.3">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2.3">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2.3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -29,7 +29,7 @@
 @font-face{font-family:'Jua';src:url('assets/fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
 </style>
-<link rel="stylesheet" href="styles.css?v=2.2">
+<link rel="stylesheet" href="styles.css?v=2.3">
 </head>
 <body data-theme="day" data-theme-mode="auto">
 <div id="watermark" class="watermark" aria-hidden="true"></div>
@@ -46,6 +46,32 @@
     <button id="promise-ok" class="promise-btn" type="button">확인하고 시작</button>
     <div class="promise-note">유료 강의·기관 사용은 인스타 DM 문의</div>
     <div class="promise-copy">© 2027 루시쌤 (@lucy_ssam_2000)</div>
+  </div>
+</div>
+
+<!-- ======================================================
+     📜 놀이 지침서 팝업 — 🌀 토끼굴을 지나 🌹 장미 미로 정원에 도착하면 톡!
+     · 하루에 한 번 자동으로 뜨고, 정원 상단 ❓ 버튼으로 언제든 다시 열어요.
+     ====================================================== -->
+<div id="guide-modal" class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+  <div class="guide-card">
+    <h2 class="guide-title" id="guide-title">🌹 이렇게 놀아요!</h2>
+    <ul class="guide-steps">
+      <li class="guide-step">
+        <b class="gs-main">🏡 집 하나를 톡 눌러요</b>
+        <span class="gs-sub">여섯 개의 작은 집 중 가고 싶은 곳을 골라요!</span>
+      </li>
+      <li class="guide-step">
+        <b class="gs-main">⏰ 점수도, 시간도 없어요</b>
+        <span class="gs-sub">꾸미고, 만들고, 천천히 쉬어 가요!</span>
+      </li>
+      <li class="guide-step">
+        <b class="gs-main">🔊 소리를 켜면 더 좋아요</b>
+        <span class="gs-sub">집마다 다른 음악과 소리가 들려요!</span>
+      </li>
+    </ul>
+    <button id="guide-ok" class="guide-go" type="button">✨ 좋아요, 놀러 가기!</button>
+    <div class="guide-copy">© 2027 루시쌤 (@lucy_ssam_2000)</div>
   </div>
 </div>
 
@@ -81,7 +107,7 @@
 </section>
 
 <!-- ======================================================
-     2. 허브 — 🌹 장미 미로 정원 v2.1
+     2. 허브 — 🌹 장미 미로 정원 v2.3
         · 밤엔 미로만 은은한 남야(夜色)로 덮고, 분수 광장과 여섯 집 메달리온 위로
           따뜻한 황금 스포트라이트가 쏟아져요.
         · 메달리온을 누르면 루시 & 시계토끼가 분수 광장에서 그 집으로 달려가요!
@@ -92,6 +118,7 @@
   <header class="room-bar">
     <span class="brand-mini"><span class="bm-full">🏡 루시의 플레이하우스</span><span class="bm-compact">🌹 장미 미로 정원</span></span>
     <div class="bar-btns">
+      <button class="bar-btn help-btn" id="guide-btn" type="button" aria-label="놀이 지침서 다시 보기" title="놀이 지침서">❓</button>
       <button class="bar-btn back-btn" id="back-hole-btn" type="button" aria-label="토끼굴 입구로 돌아가기">← 토끼굴 입구</button>
       <button class="bar-btn theme-btn" type="button" data-theme-btn aria-label="배경 테마"><span class="bt-ico" data-theme-ico="">☀️</span><span class="bt-txt" data-theme-txt="">자동</span></button>
       <button class="bar-btn sound-btn" type="button" data-sound-btn aria-label="효과음 켜기/끄기" aria-pressed="true" title="효과음 켜기/끄기">🔊</button>
@@ -171,7 +198,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="analytics.js?v=2.2"></script>
-<script src="js/playhouse.js?v=2.2"></script>
+<script src="analytics.js?v=2.3"></script>
+<script src="js/playhouse.js?v=2.3"></script>
 </body>
 </html>
