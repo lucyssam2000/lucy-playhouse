@@ -1305,3 +1305,8 @@ body[data-theme="night"] .pin-label {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
 }
+
+/* 📵 롱프레스(길게 누르기) 이미지 저장·복사 메뉴 방지 — 모든 요소·모든 방 (입력칸만 글자 선택 허용) */
+html, body, body *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
+img, svg, canvas{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+input, textarea, [contenteditable="true"]{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text;}
